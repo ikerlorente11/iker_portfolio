@@ -49,7 +49,7 @@ src/
     Education.astro      → Educación y certificaciones
     Projects.astro       → Proyectos: servidores PiStation + carousel de webs + carousel de apps Android (Swiper, array `apps`) + apps de escritorio
     Webs.astro           → Carousel de webs públicas (soundlift, retobox, lapizarra, blindbox); se renderiza dentro de Projects
-    Desktop.astro        → Carrusel de apps de escritorio para Windows (PC Toolkit, La Estantería, El Puntero; las dos últimas con instalador propio y con PC Toolkit); dentro de Projects
+    Desktop.astro        → Carrusel de apps de escritorio para Windows (PC Toolkit, La Estantería, El Puntero, El Reproductor; las tres últimas con instalador propio y con PC Toolkit); dentro de Projects
     CVDownload.astro     → Botón que genera y descarga el CV en PDF
     Footer.astro         → Footer con redes sociales
 

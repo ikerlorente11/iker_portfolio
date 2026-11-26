@@ -72,6 +72,10 @@ export const en = {
             title: "El Puntero",
             description: "Control your PC's mouse and keyboard from your phone: gesture touchpad, air mouse and media",
         },
+        reproductor: {
+            title: "El Reproductor",
+            description: "Your music on your phone: the device's, your cloud or Navidrome, with a widget, lyrics and offline",
+        },
         sections: {
             infra: "Infrastructure",
             webs: "Websites",
@@ -117,6 +121,10 @@ export const en = {
         puntero: {
             title: "El Puntero",
             description: "The PC side of El Puntero: it lives in the tray, pairs your phone with a QR code and lets it move the mouse, type and control the PC, all encrypted",
+        },
+        reproductor: {
+            title: "El Reproductor",
+            description: "The Windows version: your folders, your cloud and your libraries, with an always-on-top mini player",
         },
     },
     footer: {

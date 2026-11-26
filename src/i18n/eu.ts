@@ -72,6 +72,10 @@ export const eu = {
             title: "El Puntero",
             description: "Kontrolatu PCaren sagua eta teklatua mugikorretik: keinuzko touchpada, aire modua eta multimedia",
         },
+        reproductor: {
+            title: "El Reproductor",
+            description: "Zure musika mugikorrean: gailukoa, zure hodeia edo Navidrome, widgetarekin, letrekin eta konexiorik gabe",
+        },
         sections: {
             infra: "Azpiegitura",
             webs: "Webguneak",
@@ -117,6 +121,10 @@ export const eu = {
         puntero: {
             title: "El Puntero",
             description: "El Punteroren PCko aldea: erretiluan bizi da, mugikorra QR batekin parekatzen du eta sagua mugitzen, idazten eta PCa kontrolatzen uzten dio, dena zifratuta",
+        },
+        reproductor: {
+            title: "El Reproductor",
+            description: "Windowserako bertsioa: zure karpetak, zure hodeia eta zure liburutegiak, beti gainean dagoen mini erreproduzitzaile batekin",
         },
     },
     footer: {

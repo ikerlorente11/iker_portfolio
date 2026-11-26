@@ -72,6 +72,10 @@ export const es = {
             title: "El Puntero",
             description: "Controla el ratón y el teclado del PC desde el móvil: touchpad con gestos, modo aire y multimedia",
         },
+        reproductor: {
+            title: "El Reproductor",
+            description: "Tu música en el móvil: la del dispositivo, tu nube o Navidrome, con widget, letras y sin conexión",
+        },
         sections: {
             infra: "Infraestructura",
             webs: "Webs",
@@ -117,6 +121,10 @@ export const es = {
         puntero: {
             title: "El Puntero",
             description: "La parte del PC de El Puntero: vive en la bandeja, empareja el móvil con un QR y le deja mover el ratón, escribir y controlar el PC, todo cifrado",
+        },
+        reproductor: {
+            title: "El Reproductor",
+            description: "La versión para Windows: tus carpetas, tu nube y tus bibliotecas, con un mini reproductor siempre encima",
         },
     },
     footer: {

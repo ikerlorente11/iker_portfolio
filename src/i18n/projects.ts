@@ -600,6 +600,87 @@ export const projects: Project[] = [
         },
     },
     {
+        slug: "reproductor",
+        type: "android",
+        closedTest: true,
+        category: "MultimediaApplication",
+        logo: "/images/reproductor/logo_square_round.webp",
+        phone: ["/images/reproductor/Home_dark.webp", "/images/reproductor/Home_dark.webp"],
+        screenshot: "/images/reproductor/desktop.webp",
+        stack: ["Vue", "TypeScript", "Expo", "Kotlin", "Media3", "Tauri", "Rust", "Python"],
+        links: [
+            apk("reproductor"),
+            { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases?q=reproductor-v&expanded=true" },
+            { kind: "toolkit", href: "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe" },
+            { kind: "github", href: "https://github.com/ikerlorente11/reproductor" },
+        ],
+        text: {
+            es: {
+                title: "El Reproductor",
+                tagline: "Tu música en el móvil y en el PC: lo que más escuchas a un toque, sin conexión y con widget",
+                description: "El Reproductor, de Iker Lorente: reproductor de música para Android y Windows. Tus carpetas, tu nube, Navidrome o Jellyfin, con widget, mini reproductor y letras.",
+                intro: [
+                    "El Reproductor es mi reproductor de música para Android, Windows y la web de mi nube. Reproduce la música del dispositivo y, conectado a mi servidor, toda la de la nube: la que sube cada uno y la que se baja sola de los artistas que sigue. También junta las bibliotecas de Navidrome, Subsonic o Jellyfin.",
+                    "Las tres versiones comparten la misma interfaz, y cada dispositivo es uno más de los tuyos: pasas lo que suena del móvil al PC, ves lo que suena en otro y sigues donde lo dejaste.",
+                ],
+                features: [
+                    "Inicio con lo que más escuchas: las listas y los artistas de estos días, en grande y a un toque",
+                    "Widget redimensionable en Android y mini reproductor siempre encima en Windows, también encogido como una barra",
+                    "Letras sincronizadas (de un .lrc o de LRCLIB) y la información de cada canción: todos sus artistas, su disco y su discográfica",
+                    "Sigue sonando con la pantalla apagada y retoma la canción y el segundo aunque el sistema cierre la app",
+                    "Discos y listas guardados en el móvil para escucharlos sin conexión, e historial compartido entre dispositivos",
+                    "Tema claro, oscuro o el del sistema; notificación, pantalla de bloqueo y teclas multimedia",
+                ],
+                how: [
+                    "La interfaz es un paquete de Vue y TypeScript que comparten las tres versiones. En Android va en un WebView dentro de una app de Expo, con un módulo nativo en Kotlin que sirve la música del móvil y de la nube, la reproduce con Media3 (ExoPlayer) y pinta el widget; en Windows, una app de Tauri en Rust indexa las carpetas y lee las etiquetas.",
+                    "El servidor es un servicio en Python que sigue a los artistas en Deezer y baja sus discos a la nube con Soundlift. La interfaz llega a Android por OTA con EAS Update, y el CI compila y publica el instalador de Windows.",
+                ],
+            },
+            en: {
+                title: "El Reproductor",
+                tagline: "Your music on your phone and your PC: what you play most at a tap, offline and with a widget",
+                description: "El Reproductor by Iker Lorente: a music player for Android and Windows. Your folders, your cloud, Navidrome or Jellyfin, with a widget, a mini player and lyrics.",
+                intro: [
+                    "El Reproductor ('The Player') is my music player for Android, Windows and the web of my cloud. It plays the music on the device and, connected to my server, all the music in the cloud: what each user uploads and what downloads by itself from the artists they follow. It also brings in Navidrome, Subsonic or Jellyfin libraries.",
+                    "The three versions share the same interface, and every device is one more of yours: send what is playing from the phone to the PC, see what plays on another one and pick up where you left off.",
+                ],
+                features: [
+                    "A home screen with what you play most: this week's playlists and artists, big and one tap away",
+                    "A resizable widget on Android and an always-on-top mini player on Windows, which also shrinks to a bar",
+                    "Synced lyrics (from a .lrc file or LRCLIB) and each song's details: all its artists, its album and its label",
+                    "Keeps playing with the screen off and resumes the song and the second even if the system closes the app",
+                    "Albums and playlists saved on the phone to listen offline, and a history shared across devices",
+                    "Light, dark or system theme; notification, lock screen and media keys",
+                ],
+                how: [
+                    "The interface is a Vue and TypeScript package shared by the three versions. On Android it runs in a WebView inside an Expo app, with a native Kotlin module that serves the phone's and the cloud's music, plays it with Media3 (ExoPlayer) and draws the widget; on Windows, a Tauri app in Rust indexes the folders and reads the tags.",
+                    "The server is a Python service that follows artists on Deezer and downloads their albums to the cloud with Soundlift. The interface ships to Android over the air with EAS Update, and CI builds and publishes the Windows installer.",
+                ],
+            },
+            eu: {
+                title: "El Reproductor",
+                tagline: "Zure musika mugikorrean eta PCan: gehien entzuten duzuna ukitu batera, konexiorik gabe eta widgetarekin",
+                description: "El Reproductor, Iker Lorenterena: Android eta Windowserako musika-erreproduzitzailea. Zure karpetak, zure hodeia, Navidrome edo Jellyfin, widgetarekin, mini erreproduzitzailearekin eta letrekin.",
+                intro: [
+                    "El Reproductor Android, Windows eta nire hodeiko webgunerako musika-erreproduzitzailea da. Gailuko musika erreproduzitzen du eta, nire zerbitzarira konektatuta, hodeiko musika guztia: bakoitzak igotzen duena eta jarraitzen dituen artistena bere kabuz jaisten dena. Navidrome, Subsonic edo Jellyfin liburutegiak ere biltzen ditu.",
+                    "Hiru bertsioek interfaze bera dute, eta gailu bakoitza zureetako bat gehiago da: mugikorrean jotzen ari dena PCra pasatzen duzu, beste batean jotzen ari dena ikusten duzu eta utzi zenuen tokitik jarraitzen duzu.",
+                ],
+                features: [
+                    "Hasiera gehien entzuten duzunarekin: egun hauetako zerrendak eta artistak, handi eta ukitu batera",
+                    "Tamainaz alda daitekeen widgeta Androiden eta beti gainean dagoen mini erreproduzitzailea Windowsen, barra gisa ere txikitu daitekeena",
+                    "Letra sinkronizatuak (.lrc fitxategi batetik edo LRCLIBetik) eta abesti bakoitzaren informazioa: bere artista guztiak, bere diskoa eta bere diskoetxea",
+                    "Pantaila itzalita jotzen jarraitzen du eta abestia eta segundoa berreskuratzen ditu sistemak aplikazioa ixten badu ere",
+                    "Mugikorrean gordetako diskoak eta zerrendak konexiorik gabe entzuteko, eta gailuen artean partekatutako historia",
+                    "Gai argia, iluna edo sistemarena; jakinarazpena, blokeo-pantaila eta multimedia-teklak",
+                ],
+                how: [
+                    "Interfazea hiru bertsioek partekatzen duten Vue eta TypeScripteko pakete bat da. Androiden WebView batean doa, Expo aplikazio baten barruan, Kotlineko modulu natibo batekin: mugikorreko eta hodeiko musika zerbitzatzen du, Media3rekin (ExoPlayer) erreproduzitzen du eta widgeta marrazten du; Windowsen, Rusteko Tauri aplikazio batek karpetak indexatzen ditu eta etiketak irakurtzen ditu.",
+                    "Zerbitzaria Pythoneko zerbitzu bat da, artistak Deezerren jarraitzen dituena eta haien diskoak hodeira jaisten dituena Soundliftekin. Interfazea OTA bidez iristen da Androidera EAS Updaterekin, eta CIak Windowseko instalatzailea konpilatu eta argitaratzen du.",
+                ],
+            },
+        },
+    },
+    {
         slug: "soundlift",
         type: "web",
         category: "MultimediaApplication",
@@ -769,7 +850,7 @@ export const projects: Project[] = [
                 description: "PC Toolkit, de Iker Lorente: utilidades para Windows (audio, barra de tareas, buscador, traductor, juegos…) con un instalador y un gestor en la bandeja al estilo PowerToys. PowerShell y WPF.",
                 intro: [
                     "PC Toolkit es mi colección de pequeñas utilidades para Windows con un solo instalador y un gestor en la bandeja del sistema, al estilo de PowerToys, para activarlas, configurarlas, instalarlas o quitarlas.",
-                    "Funciona en Windows 10 y 11 sin permisos de administrador y sin instalar nada aparte de PowerShell, que ya viene con Windows. Desde él también se instala y actualiza la versión de escritorio de La Estantería.",
+                    "Funciona en Windows 10 y 11 sin permisos de administrador y sin instalar nada aparte de PowerShell, que ya viene con Windows. Desde él también se instalan y actualizan las versiones de escritorio de La Estantería, El Puntero y El Reproductor.",
                 ],
                 features: [
                     "Audio AutoSwitch: cambia la salida de audio al conectar auriculares y vuelve a la anterior al desconectarlos",
@@ -790,7 +871,7 @@ export const projects: Project[] = [
                 description: "PC Toolkit by Iker Lorente: Windows utilities (audio, taskbar, file search, translator, games…) with one installer and a PowerToys-style tray manager. PowerShell and WPF.",
                 intro: [
                     "PC Toolkit is my collection of small Windows utilities with a single installer and a manager in the system tray, PowerToys-style, to turn them on, configure, install or remove them.",
-                    "It runs on Windows 10 and 11 with no admin rights and nothing to install besides PowerShell, which ships with Windows. It also installs and updates the desktop version of La Estantería.",
+                    "It runs on Windows 10 and 11 with no admin rights and nothing to install besides PowerShell, which ships with Windows. It also installs and updates the desktop versions of La Estantería, El Puntero and El Reproductor.",
                 ],
                 features: [
                     "Audio AutoSwitch: switches the audio output when headphones connect and goes back when they disconnect",
@@ -811,7 +892,7 @@ export const projects: Project[] = [
                 description: "PC Toolkit, Iker Lorenterena: Windowserako utilitateak (audioa, ataza-barra, bilatzailea, itzultzailea, jokoak…) instalatzaile batekin eta PowerToys estiloko erretiluko kudeatzailearekin. PowerShell eta WPF.",
                 intro: [
                     "PC Toolkit Windowserako utilitate txikien nire bilduma da, instalatzaile bakarrarekin eta sistema-erretiluko kudeatzaile batekin, PowerToysen estiloan, horiek aktibatu, konfiguratu, instalatu edo kentzeko.",
-                    "Windows 10 eta 11n dabil, administratzaile-baimenik gabe eta PowerShell ez den beste ezer instalatu gabe. La Estanteríaren mahaigaineko bertsioa ere hortik instalatu eta eguneratzen da.",
+                    "Windows 10 eta 11n dabil, administratzaile-baimenik gabe eta PowerShell ez den beste ezer instalatu gabe. La Estantería, El Puntero eta El Reproductorren mahaigaineko bertsioak ere hortik instalatu eta eguneratzen dira.",
                 ],
                 features: [
                     "Audio AutoSwitch: entzungailuak konektatzean audio-irteera aldatzen du eta deskonektatzean aurrekora itzultzen da",

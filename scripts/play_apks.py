@@ -11,7 +11,7 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding
 
 API = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications"
-PKGS = ["counters", "worca", "retobox", "liftlog", "isaacguide", "estanteria", "puntero"]
+PKGS = ["counters", "worca", "retobox", "liftlog", "isaacguide", "estanteria", "puntero", "reproductor"]
 
 
 def token(keyfile):

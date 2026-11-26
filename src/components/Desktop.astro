@@ -12,7 +12,7 @@ const d = t.desktop;
 
 // Apps de escritorio para Windows, en un carrusel como el de webs y apps Android. Se renderiza
 // dentro de la sección Projects. Cada tarjeta lleva a su página de detalle; las descargas van en
-// enlaces aparte: La Estantería y El Puntero tienen instalador propio (releases de pc-toolkit con
+// enlaces aparte: La Estantería, El Puntero y El Reproductor tienen instalador propio (releases de pc-toolkit con
 // su etiqueta) y también se instalan con PC Toolkit.
 const TOOLKIT = "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe";
 const installer = (tag: string) => `https://github.com/ikerlorente11/pc-toolkit/releases?q=${tag}-v&expanded=true`;
@@ -41,6 +41,14 @@ const apps = [
         stack: "Tauri · Rust",
         downloads: [{ label: d.installer, href: installer("puntero") }, { label: d.withToolkit, href: TOOLKIT }],
         text: d.puntero,
+    },
+    {
+        key: "reproductor",
+        logo: "/images/reproductor/logo_square_round.webp",
+        screenshot: "/images/reproductor/desktop.webp",
+        stack: "Tauri · Vue",
+        downloads: [{ label: d.installer, href: installer("reproductor") }, { label: d.withToolkit, href: TOOLKIT }],
+        text: d.reproductor,
     },
 ];
 ---
