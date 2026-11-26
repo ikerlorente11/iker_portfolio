@@ -32,6 +32,8 @@ export interface Project {
     phone?: [string, string];
     /** captura de escritorio */
     screenshot?: string;
+    /** más capturas, en una galería bajo el texto: "phone" (estrecha, de móvil) o "wide" (apaisada) */
+    gallery?: { src: string; shape: "phone" | "wide"; caption: Record<Locale, string> }[];
     stack: string[];
     links: ProjectLink[];
     text: Record<Locale, ProjectText>;
@@ -605,8 +607,37 @@ export const projects: Project[] = [
         closedTest: true,
         category: "MultimediaApplication",
         logo: "/images/reproductor/logo_square_round.webp",
-        phone: ["/images/reproductor/Home_dark.webp", "/images/reproductor/Home_dark.webp"],
+        phone: ["/images/reproductor/Home_dark.webp", "/images/reproductor/Home_light.webp"],
         screenshot: "/images/reproductor/desktop.webp",
+        gallery: [
+            {
+                src: "/images/reproductor/mini.webp",
+                shape: "wide",
+                caption: {
+                    es: "La ventana pequeña del escritorio, siempre encima: tarjeta con cola, listas y artistas, o barra mínima",
+                    en: "The small desktop window, always on top: a card with queue, playlists and artists, or a minimal bar",
+                    eu: "Mahaigaineko leiho txikia, beti gainean: ilara, zerrendak eta artistak dituen txartela, edo barra txikia",
+                },
+            },
+            {
+                src: "/images/reproductor/widget.webp",
+                shape: "phone",
+                caption: {
+                    es: "El widget de Android: se adapta al tamaño que le des, con la barra de progreso abajo",
+                    en: "The Android widget: it adapts to whatever size you give it, with the progress bar at the bottom",
+                    eu: "Androideko widgeta: ematen diozun tamainara egokitzen da, aurrerapen-barra behean duela",
+                },
+            },
+            {
+                src: "/images/reproductor/info.webp",
+                shape: "phone",
+                caption: {
+                    es: "La ficha de cada canción: todos sus artistas, disco, ritmo y cuántas veces la has escuchado",
+                    en: "Every song's details: all its artists, album, tempo and how many times you've played it",
+                    eu: "Abesti bakoitzaren fitxa: artista guztiak, diskoa, erritmoa eta zenbat aldiz entzun duzun",
+                },
+            },
+        ],
         stack: ["Vue", "TypeScript", "Expo", "Kotlin", "Media3", "Tauri", "Rust", "Python"],
         links: [
             apk("reproductor"),
@@ -1002,6 +1033,7 @@ export const projectUi: Record<
         stack: string;
         links: string;
         others: string;
+        gallery: string;
         more: string;
         all: string;
         closedTest: string;
@@ -1021,6 +1053,7 @@ export const projectUi: Record<
         stack: "Tecnologías",
         links: "Enlaces",
         others: "Otros proyectos",
+        gallery: "Capturas",
         more: "Ver detalles",
         all: "Ver todos los proyectos",
         closedTest: "En prueba cerrada en Google Play",
@@ -1039,6 +1072,7 @@ export const projectUi: Record<
         stack: "Technologies",
         links: "Links",
         others: "Other projects",
+        gallery: "Screenshots",
         more: "View details",
         all: "View all projects",
         closedTest: "In closed testing on Google Play",
@@ -1057,6 +1091,7 @@ export const projectUi: Record<
         stack: "Teknologiak",
         links: "Estekak",
         others: "Beste proiektu batzuk",
+        gallery: "Pantaila-argazkiak",
         more: "Xehetasunak ikusi",
         all: "Proiektu guztiak ikusi",
         closedTest: "Google Playn proba itxian",

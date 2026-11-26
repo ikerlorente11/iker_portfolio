@@ -168,6 +168,20 @@ const breadcrumbLd = {
                 )}
             </div>
 
+            {project.gallery && (
+                <section class="gallery" aria-labelledby="gallery-title">
+                    <h2 id="gallery-title">{ui.gallery}</h2>
+                    <div class="gallery-grid">
+                        {project.gallery.map((shot) => (
+                            <figure class:list={["gallery-item", shot.shape]}>
+                                <img src={shot.src} alt={shot.caption[lang]} loading="lazy" />
+                                <figcaption>{shot.caption[lang]}</figcaption>
+                            </figure>
+                        ))}
+                    </div>
+                </section>
+            )}
+
             <section class="others" aria-labelledby="others-title">
                 <h2 id="others-title">{ui.others}</h2>
                 <ul class="others-grid">
@@ -389,6 +403,50 @@ const breadcrumbLd = {
     }
     :global([data-theme="light"]) .dark-img {
         display: none;
+    }
+
+    .gallery {
+        margin-top: 4rem;
+    }
+    .gallery h2 {
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--text);
+        margin: 0 0 1.25rem;
+    }
+    .gallery-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+    .gallery-item {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .gallery-item.wide {
+        flex: 1 1 480px;
+        max-width: 760px;
+    }
+    .gallery-item.phone {
+        flex: 0 1 240px;
+    }
+    .gallery-item img {
+        width: 100%;
+        height: auto;
+    }
+    .gallery-item.wide img {
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+    .gallery-item figcaption {
+        font-size: 0.85rem;
+        line-height: 1.5;
+        color: var(--text-muted);
     }
 
     .others {

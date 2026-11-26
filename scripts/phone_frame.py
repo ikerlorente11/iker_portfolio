@@ -20,8 +20,9 @@ STATUS = 36          # alto de la barra de estado pintada (px a 344 de ancho)
 
 
 def status_bar(width: int, height: int, bg) -> Image.Image:
-    """10:00 a la izquierda; wifi y batería a la derecha, en blanco, sobre el fondo de la app."""
+    """10:00 a la izquierda; wifi y batería a la derecha, sobre el fondo de la app (en blanco, o en negro si es claro)."""
     bar = Image.new('RGB', (width, height), bg)
+    ink = (20, 20, 24) if sum(bg[:3]) / 3 > 140 else (235, 235, 240)
     d = ImageDraw.Draw(bar)
     s = width / 344
     size = round(12.5 * s)
@@ -33,16 +34,16 @@ def status_bar(width: int, height: int, bg) -> Image.Image:
         except OSError:
             pass
     font = font or ImageFont.load_default(size)
-    d.text((round(22 * s), height // 2 + round(3 * s)), '10:00', fill=(235, 235, 240), font=font, anchor='lm')
+    d.text((round(22 * s), height // 2 + round(3 * s)), '10:00', fill=ink, font=font, anchor='lm')
     cy = height // 2 + round(3 * s)
     # batería: un rectángulo lleno con su polo
     bx = width - round(24 * s)
-    d.rounded_rectangle((bx, cy - round(6 * s), bx + round(7 * s), cy + round(6 * s)), radius=round(1.5 * s), fill=(235, 235, 240))
-    d.rectangle((bx + round(2 * s), cy - round(7.5 * s), bx + round(5 * s), cy - round(6 * s)), fill=(235, 235, 240))
+    d.rounded_rectangle((bx, cy - round(6 * s), bx + round(7 * s), cy + round(6 * s)), radius=round(1.5 * s), fill=ink)
+    d.rectangle((bx + round(2 * s), cy - round(7.5 * s), bx + round(5 * s), cy - round(6 * s)), fill=ink)
     # wifi: una cuña de círculo
     wx = width - round(44 * s)
     r = round(9 * s)
-    d.pieslice((wx - r, cy + round(6 * s) - 2 * r, wx + r, cy + round(6 * s)), start=225, end=315, fill=(235, 235, 240))
+    d.pieslice((wx - r, cy + round(6 * s) - 2 * r, wx + r, cy + round(6 * s)), start=225, end=315, fill=ink)
     return bar
 
 
