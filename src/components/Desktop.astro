@@ -1,6 +1,7 @@
 ---
 import type { Locale } from "../i18n/index";
 import { getTranslations } from "../i18n/index";
+import DownloadButton from "./DownloadButton.astro";
 
 interface Props {
     lang: Locale;
@@ -96,12 +97,20 @@ const apps = [
                                 </div>
                             </a>
                             <div class="desk-downloads">
-                                {app.downloads.map((dl) => (
-                                    <a href={dl.href} target="_blank" rel="noopener" class="desk-download">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-                                        {dl.label}
-                                    </a>
-                                ))}
+                                {app.downloads.map((dl, i) =>
+                                    // la primera, la de la app (con sus otras versiones); «Con PC Toolkit», un enlace sin más
+                                    i === 0 ? (
+                                        <DownloadButton href={dl.href} lang={lang} variant="pill">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                                            {dl.label}
+                                        </DownloadButton>
+                                    ) : (
+                                        <a href={dl.href} class="desk-download">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                                            {dl.label}
+                                        </a>
+                                    ),
+                                )}
                             </div>
                         </article>
                     </div>
@@ -146,7 +155,7 @@ const apps = [
         const [swiperMod, modulesMod] = await Promise.all([import("swiper"), import("swiper/modules")]);
         const Swiper = swiperMod.default;
         const { Navigation, Pagination, Autoplay } = modulesMod;
-        new Swiper(".desk-swiper", {
+        const swiper = new Swiper(".desk-swiper", {
             modules: [Navigation, Pagination, Autoplay],
             loop: needsScroll,
             slidesPerView: 1,
@@ -155,6 +164,12 @@ const apps = [
             navigation: { nextEl: ".desk-next.desk-nav-btn", prevEl: ".desk-prev.desk-nav-btn" },
             pagination: { el: ".desk-pagination", clickable: true },
             breakpoints: { 769: { slidesPerView: 2 } },
+        });
+        // con el desplegable de versiones de una descarga abierto, el carrusel no se mueve (DownloadButton.astro)
+        swiperEl?.addEventListener("dl-menu", (e) => {
+            if (!swiper.autoplay) return;
+            if ((e as CustomEvent).detail.open) swiper.autoplay.stop();
+            else if (needsScroll) swiper.autoplay.start();
         });
     }
 

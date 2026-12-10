@@ -1,0 +1,342 @@
+---
+import type { Locale } from "../i18n/index";
+import { downloadUi, versionsOf } from "../i18n/downloads";
+
+// Un botón de descarga: el enlace baja la última versión y, si la descarga tiene historial (src/i18n/downloads.ts),
+// la flecha de al lado despliega las demás, leídas de GitHub en el navegador al abrirla (nada que tocar aquí cuando
+// sale una versión). El desplegable es un popover: va en la capa superior y el carrusel no lo recorta.
+interface Props {
+    href: string;
+    lang: Locale;
+    /** "pill": la de las tarjetas de escritorio; "action": la de las páginas de proyecto */
+    variant: "pill" | "action";
+    primary?: boolean;
+}
+
+const { href, lang, variant, primary = false } = Astro.props;
+const source = versionsOf(href);
+const ui = downloadUi[lang];
+const id = `dl-${Math.random().toString(36).slice(2, 10)}`;
+const allUrl = source?.kind === "apk"
+    ? "https://github.com/ikerlorente11/iker_portfolio/releases/tag/apks"
+    : `https://github.com/ikerlorente11/pc-toolkit/releases?q=${source?.kind === "windows" && source.tag !== "v" ? source.tag : "PCToolkit"}&expanded=true`;
+---
+
+<span class:list={["dl", `dl-${variant}`, { primary, "dl-split": source }]}>
+    <a href={href} class="dl-main"><slot /></a>
+    {
+        source && (
+            <>
+                <button type="button" class="dl-toggle" popovertarget={id} aria-label={ui.other} title={ui.other}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                </button>
+                <div
+                    id={id}
+                    popover="auto"
+                    class="dl-menu"
+                    data-kind={source.kind}
+                    data-key={source.kind === "apk" ? source.app : source.tag}
+                    data-lang={lang}
+                    data-loading={ui.loading}
+                    data-error={ui.error}
+                    data-all={ui.all}
+                    data-all-url={allUrl}
+                    data-latest={ui.latest}
+                >
+                    <p class="dl-title">{ui.other}</p>
+                    <div class="dl-list"><p class="dl-status">{ui.loading}</p></div>
+                </div>
+            </>
+        )
+    }
+</span>
+
+<script>
+    interface Version { name: string; url: string; date: string; size: number; latest: boolean }
+
+    const TTL = 10 * 60 * 1000;
+    const asked = new Map<string, Promise<any>>();
+
+    /** una llamada a la API de GitHub, una vez por página (y 10 min en sessionStorage: tiene un límite por IP) */
+    function api(url: string): Promise<any> {
+        if (!asked.has(url)) {
+            asked.set(url, (async () => {
+                const key = `dl:${url}`;
+                try {
+                    const kept = JSON.parse(sessionStorage.getItem(key) || "null");
+                    if (kept && Date.now() - kept.at < TTL) return kept.data;
+                } catch (_) { /* sin sessionStorage */ }
+                const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+                if (!r.ok) throw new Error(String(r.status));
+                const data = await r.json();
+                try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch (_) { /* lleno */ }
+                return data;
+            })());
+            asked.get(url)!.catch(() => asked.delete(url));
+        }
+        return asked.get(url)!;
+    }
+
+    const newer = (a: string, b: string) => {
+        const p = (v: string) => v.split(/[.-]/).map((x) => parseInt(x, 10) || 0);
+        const [x, y] = [p(a), p(b)];
+        for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0);
+        return 0;
+    };
+
+    async function versions(kind: string, key: string): Promise<Version[]> {
+        if (kind === "apk") {
+            const rel = await api("https://api.github.com/repos/ikerlorente11/iker_portfolio/releases/tags/apks");
+            const assets: any[] = rel.assets || [];
+            const current = assets.find((a) => a.name === `${key}.apk`)?.label?.match(/\((\d+)\)$/)?.[1];
+            const re = new RegExp(`^${key}-v(.+)-(\\d+)\\.apk$`);
+            const list = assets.flatMap((a) => {
+                const m = a.name.match(re);
+                return m ? [{ name: m[1], code: Number(m[2]), url: a.browser_download_url, date: a.created_at, size: a.size }] : [];
+            }).sort((a, b) => b.code - a.code);
+            // dos builds con el mismo versionName se distinguen por su versionCode
+            const twice = (n: string) => list.filter((v) => v.name === n).length > 1;
+            return list.map((v) => ({ ...v, name: twice(v.name) ? `${v.name} (${v.code})` : v.name, latest: String(v.code) === current }));
+        }
+        const rels: any[] = await api("https://api.github.com/repos/ikerlorente11/pc-toolkit/releases?per_page=100");
+        const list = rels.flatMap((r) => {
+            const tag: string = r.tag_name || "";
+            if (r.draft || r.prerelease || !tag.startsWith(key)) return [];
+            const name = tag.slice(key.length);
+            if (!/^\d/.test(name)) return [];
+            const asset = (r.assets || []).find((a: any) => (key === "v" ? a.name === "PCToolkit-Setup.exe" : /setup\.exe$/i.test(a.name)));
+            return asset ? [{ name, url: asset.browser_download_url, date: r.published_at, size: asset.size, latest: false }] : [];
+        }).sort((a, b) => newer(a.name, b.name));
+        if (list[0]) list[0].latest = true;
+        return list;
+    }
+
+    function render(menu: HTMLElement, list: Version[]) {
+        const d = menu.dataset;
+        const box = menu.querySelector(".dl-list")!;
+        const when = new Intl.DateTimeFormat(d.lang, { day: "numeric", month: "short", year: "numeric" });
+        box.replaceChildren(...list.map((v) => {
+            const a = document.createElement("a");
+            a.className = "dl-item";
+            a.href = v.url;
+            const name = document.createElement("strong");
+            name.textContent = v.name;
+            a.append(name);
+            if (v.latest) {
+                const tag = document.createElement("span");
+                tag.className = "dl-latest";
+                tag.textContent = d.latest!;
+                a.append(tag);
+            }
+            const meta = document.createElement("small");
+            meta.textContent = `${when.format(new Date(v.date))} · ${Math.max(1, Math.round(v.size / 1048576))} MB`;
+            a.append(meta);
+            return a;
+        }));
+    }
+
+    function failed(menu: HTMLElement) {
+        const d = menu.dataset;
+        const p = document.createElement("p");
+        p.className = "dl-status";
+        p.textContent = d.error!;
+        const a = document.createElement("a");
+        a.className = "dl-all";
+        a.href = d.allUrl!;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = d.all!;
+        menu.querySelector(".dl-list")!.replaceChildren(p, a);
+    }
+
+    /** junto a su flecha: debajo, alineado a la derecha; arriba si abajo no cabe */
+    function place(menu: HTMLElement) {
+        const toggle = document.querySelector<HTMLElement>(`[popovertarget="${menu.id}"]`);
+        if (!toggle) return;
+        const r = toggle.getBoundingClientRect();
+        const w = menu.offsetWidth, h = menu.offsetHeight;
+        const left = Math.min(Math.max(8, r.right - w), window.innerWidth - w - 8);
+        const below = r.bottom + 6 + h <= window.innerHeight - 8 || r.top - 6 - h < 8;
+        menu.style.left = `${left}px`;
+        menu.style.top = `${below ? r.bottom + 6 : r.top - 6 - h}px`;
+    }
+
+    /** abierto, sigue a su botón (al desplazar la página, o si el carrusel se mueve) y se cierra si este sale de la vista */
+    function follow(menu: HTMLElement) {
+        const toggle = document.querySelector<HTMLElement>(`[popovertarget="${menu.id}"]`);
+        const tick = () => {
+            if (!menu.matches(":popover-open") || !toggle) return;
+            const r = toggle.getBoundingClientRect();
+            if (!r.width || r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) {
+                menu.hidePopover();
+                return;
+            }
+            place(menu);
+            requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    }
+
+    for (const menu of document.querySelectorAll<HTMLElement>(".dl-menu")) {
+        let loaded = false;
+        menu.addEventListener("toggle", (e) => {
+            const open = (e as ToggleEvent).newState === "open";
+            // «toggle» no sube por el DOM: este sí, para quien lo contenga (el carrusel se para mientras está abierto)
+            menu.dispatchEvent(new CustomEvent("dl-menu", { bubbles: true, detail: { open } }));
+            if (!open) return;
+            place(menu);
+            follow(menu);
+            if (loaded) return;
+            loaded = true;
+            versions(menu.dataset.kind!, menu.dataset.key!)
+                .then((list) => (list.length ? render(menu, list) : failed(menu)))
+                .catch(() => { loaded = false; failed(menu); })
+                .finally(() => place(menu));
+        });
+    }
+</script>
+
+<style>
+    .dl {
+        display: inline-flex;
+        align-items: stretch;
+    }
+    .dl-main,
+    .dl-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* tarjetas de escritorio */
+    .dl-pill .dl-main,
+    .dl-pill .dl-toggle {
+        background: var(--accent-dim);
+        border: 1px solid var(--border-hover);
+        color: var(--accent-light);
+        font-size: 0.78rem;
+    }
+    .dl-pill .dl-main {
+        border-radius: 100px;
+        padding: 0.35rem 0.9rem;
+    }
+    .dl-pill .dl-main:hover,
+    .dl-pill .dl-toggle:hover {
+        background: var(--accent-glow);
+    }
+
+    /* páginas de proyecto */
+    .dl-action .dl-main,
+    .dl-action .dl-toggle {
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        color: var(--text);
+        font-size: 0.88rem;
+    }
+    .dl-action .dl-main {
+        padding: 0.5rem 1.1rem;
+        border-radius: var(--radius-pill);
+    }
+    .dl-action .dl-main:hover,
+    .dl-action .dl-toggle:hover {
+        border-color: var(--border-hover);
+        background: var(--bg-card-hover);
+    }
+    .dl-action.primary .dl-main,
+    .dl-action.primary .dl-toggle {
+        background: var(--accent-dim);
+        border-color: var(--border-hover);
+        color: var(--accent-light);
+    }
+
+    /* partido: el enlace a la izquierda, la flecha a la derecha */
+    .dl-split .dl-main {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-right-width: 0;
+    }
+    .dl-toggle {
+        padding: 0 0.6rem 0 0.5rem;
+        border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+        position: relative;
+    }
+    .dl-pill .dl-toggle {
+        border-radius: 0 100px 100px 0;
+    }
+    .dl-toggle::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 22%;
+        bottom: 22%;
+        border-left: 1px solid currentColor;
+        opacity: 0.3;
+    }
+
+    .dl-menu {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        width: min(19rem, calc(100vw - 16px));
+        max-height: min(22rem, calc(100vh - 16px));
+        overflow-y: auto;
+        padding: 0.4rem;
+        border: 1px solid var(--border-hover);
+        border-radius: var(--radius-sm);
+        background: var(--bg-elevated);
+        color: var(--text);
+        box-shadow: var(--shadow);
+    }
+    .dl-title {
+        margin: 0.3rem 0.6rem 0.4rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+    }
+    .dl-status {
+        margin: 0.5rem 0.6rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+    .dl-menu :global(.dl-item) {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: baseline;
+        column-gap: 0.5rem;
+        padding: 0.45rem 0.6rem;
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.88rem;
+    }
+    .dl-menu :global(.dl-item:hover) {
+        background: var(--bg-card-hover);
+    }
+    .dl-menu :global(.dl-item small) {
+        grid-column: 1 / -1;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+    }
+    .dl-menu :global(.dl-latest) {
+        justify-self: start;
+        padding: 0 0.45rem;
+        border-radius: 100px;
+        background: var(--accent-dim);
+        color: var(--accent-light);
+        font-size: 0.7rem;
+        font-weight: 700;
+    }
+    .dl-menu :global(.dl-all) {
+        display: block;
+        margin: 0 0.6rem 0.5rem;
+        font-size: 0.85rem;
+        color: var(--accent-light);
+    }
+</style>
