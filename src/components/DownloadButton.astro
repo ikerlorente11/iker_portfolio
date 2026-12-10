@@ -92,7 +92,8 @@ const allUrl = source?.kind === "apk"
             const re = new RegExp(`^${key}-v(.+)-(\\d+)\\.apk$`);
             const list = assets.flatMap((a) => {
                 const m = a.name.match(re);
-                return m ? [{ name: m[1], code: Number(m[2]), url: a.browser_download_url, date: a.created_at, size: a.size }] : [];
+                // sin fecha: la del archivo es la de su subida a la release, no la de la versión (Play no la da)
+                return m ? [{ name: m[1], code: Number(m[2]), url: a.browser_download_url, date: "", size: a.size }] : [];
             }).sort((a, b) => b.code - a.code);
             // dos builds con el mismo versionName se distinguen por su versionCode
             const twice = (n: string) => list.filter((v) => v.name === n).length > 1;
@@ -129,7 +130,8 @@ const allUrl = source?.kind === "apk"
                 a.append(tag);
             }
             const meta = document.createElement("small");
-            meta.textContent = `${when.format(new Date(v.date))} · ${Math.max(1, Math.round(v.size / 1048576))} MB`;
+            const mb = `${Math.max(1, Math.round(v.size / 1048576))} MB`;
+            meta.textContent = v.date ? `${when.format(new Date(v.date))} · ${mb}` : mb;
             a.append(meta);
             return a;
         }));
