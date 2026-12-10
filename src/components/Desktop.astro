@@ -12,10 +12,11 @@ const d = t.desktop;
 
 // Apps de escritorio para Windows, en un carrusel como el de webs y apps Android. Se renderiza
 // dentro de la sección Projects. Cada tarjeta lleva a su página de detalle; las descargas van en
-// enlaces aparte: La Estantería, El Puntero y El Reproductor tienen instalador propio (releases de pc-toolkit con
-// su etiqueta) y también se instalan con PC Toolkit.
+// enlaces aparte: La Estantería, El Puntero y El Reproductor tienen instalador propio y también se instalan con PC
+// Toolkit. El enlace descarga el .exe directamente: la CI de pc-toolkit copia el instalador de cada versión, con
+// nombre fijo, a su release «descargas» (así nadie tiene que buscarlo entre las releases de GitHub).
 const TOOLKIT = "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe";
-const installer = (tag: string) => `https://github.com/ikerlorente11/pc-toolkit/releases?q=${tag}-v&expanded=true`;
+const installer = (name: string) => `https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/${name}-Setup.exe`;
 
 const apps = [
     {
@@ -31,7 +32,7 @@ const apps = [
         logo: "/images/estanteria/logo_square_round.webp",
         screenshot: "/images/estanteria/desktop.webp",
         stack: "Tauri · Vue",
-        downloads: [{ label: d.installer, href: installer("estanteria") }, { label: d.withToolkit, href: TOOLKIT }],
+        downloads: [{ label: d.installer, href: installer("LaEstanteria") }, { label: d.withToolkit, href: TOOLKIT }],
         text: d.estanteria,
     },
     {
@@ -39,7 +40,7 @@ const apps = [
         logo: "/images/puntero/logo_square_round.webp",
         screenshot: "/images/puntero/desktop.webp",
         stack: "Tauri · Rust",
-        downloads: [{ label: d.installer, href: installer("puntero") }, { label: d.withToolkit, href: TOOLKIT }],
+        downloads: [{ label: d.installer, href: installer("ElPuntero") }, { label: d.withToolkit, href: TOOLKIT }],
         text: d.puntero,
     },
     {
@@ -47,7 +48,7 @@ const apps = [
         logo: "/images/reproductor/logo_square_round.webp",
         screenshot: "/images/reproductor/desktop.webp",
         stack: "Tauri · Vue",
-        downloads: [{ label: d.installer, href: installer("reproductor") }, { label: d.withToolkit, href: TOOLKIT }],
+        downloads: [{ label: d.installer, href: installer("ElReproductor") }, { label: d.withToolkit, href: TOOLKIT }],
         text: d.reproductor,
     },
 ];

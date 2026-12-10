@@ -451,7 +451,7 @@ export const projects: Project[] = [
         links: [
             apk("estanteria"),
             { kind: "github", href: "https://github.com/ikerlorente11/estanteria" },
-            { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases?q=estanteria-v&expanded=true" },
+            { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/LaEstanteria-Setup.exe" },
             { kind: "toolkit", href: "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe" },
         ],
         text: {
@@ -531,7 +531,7 @@ export const projects: Project[] = [
         stack: ["React Native", "Expo", "TypeScript", "Tauri", "Rust", "WebSocket", "NaCl"],
         links: [
             apk("puntero"),
-            { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases?q=puntero-v&expanded=true" },
+            { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/ElPuntero-Setup.exe" },
             { kind: "toolkit", href: "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe" },
             { kind: "github", href: "https://github.com/ikerlorente11/puntero" },
         ],
@@ -641,7 +641,7 @@ export const projects: Project[] = [
         stack: ["Vue", "TypeScript", "Expo", "Kotlin", "Media3", "Tauri", "Rust", "Python"],
         links: [
             apk("reproductor"),
-            { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases?q=reproductor-v&expanded=true" },
+            { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/ElReproductor-Setup.exe" },
             { kind: "toolkit", href: "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe" },
             { kind: "github", href: "https://github.com/ikerlorente11/reproductor" },
         ],
