@@ -881,7 +881,7 @@ export const projects: Project[] = [
                 description: "PC Toolkit, de Iker Lorente: utilidades para Windows (audio, barra de tareas, buscador, traductor, juegos…) con un instalador y un gestor en la bandeja al estilo PowerToys. PowerShell y WPF.",
                 intro: [
                     "PC Toolkit es mi colección de pequeñas utilidades para Windows con un solo instalador y un gestor en la bandeja del sistema, al estilo de PowerToys, para activarlas, configurarlas, instalarlas o quitarlas.",
-                    "Funciona en Windows 10 y 11 sin permisos de administrador y sin instalar nada aparte de PowerShell, que ya viene con Windows. Desde él también se instalan y actualizan las versiones de escritorio de La Estantería, El Puntero y El Reproductor.",
+                    "Funciona en Windows 10 y 11 sin permisos de administrador y sin instalar nada aparte de PowerShell, que ya viene con Windows. Desde él también se instalan y actualizan las versiones de escritorio de La Estantería, El Puntero, El Reproductor y El Archivador.",
                 ],
                 features: [
                     "Audio AutoSwitch: cambia la salida de audio al conectar auriculares y vuelve a la anterior al desconectarlos",
@@ -902,7 +902,7 @@ export const projects: Project[] = [
                 description: "PC Toolkit by Iker Lorente: Windows utilities (audio, taskbar, file search, translator, games…) with one installer and a PowerToys-style tray manager. PowerShell and WPF.",
                 intro: [
                     "PC Toolkit is my collection of small Windows utilities with a single installer and a manager in the system tray, PowerToys-style, to turn them on, configure, install or remove them.",
-                    "It runs on Windows 10 and 11 with no admin rights and nothing to install besides PowerShell, which ships with Windows. It also installs and updates the desktop versions of La Estantería, El Puntero and El Reproductor.",
+                    "It runs on Windows 10 and 11 with no admin rights and nothing to install besides PowerShell, which ships with Windows. It also installs and updates the desktop versions of La Estantería, El Puntero, El Reproductor and El Archivador.",
                 ],
                 features: [
                     "Audio AutoSwitch: switches the audio output when headphones connect and goes back when they disconnect",
@@ -923,7 +923,7 @@ export const projects: Project[] = [
                 description: "PC Toolkit, Iker Lorenterena: Windowserako utilitateak (audioa, ataza-barra, bilatzailea, itzultzailea, jokoak…) instalatzaile batekin eta PowerToys estiloko erretiluko kudeatzailearekin. PowerShell eta WPF.",
                 intro: [
                     "PC Toolkit Windowserako utilitate txikien nire bilduma da, instalatzaile bakarrarekin eta sistema-erretiluko kudeatzaile batekin, PowerToysen estiloan, horiek aktibatu, konfiguratu, instalatu edo kentzeko.",
-                    "Windows 10 eta 11n dabil, administratzaile-baimenik gabe eta PowerShell ez den beste ezer instalatu gabe. La Estantería, El Puntero eta El Reproductorren mahaigaineko bertsioak ere hortik instalatu eta eguneratzen dira.",
+                    "Windows 10 eta 11n dabil, administratzaile-baimenik gabe eta PowerShell ez den beste ezer instalatu gabe. La Estantería, El Puntero, El Reproductor eta El Archivadorren mahaigaineko bertsioak ere hortik instalatu eta eguneratzen dira.",
                 ],
                 features: [
                     "Audio AutoSwitch: entzungailuak konektatzean audio-irteera aldatzen du eta deskonektatzean aurrekora itzultzen da",
@@ -936,6 +936,115 @@ export const projects: Project[] = [
                 how: [
                     "PowerShellen idatzita dago, kudeatzailearen interfazea WPF/XAMLen (kristal-hondoko panel biribildua Windowsen azentu-kolorearekin) eta hegan konpilatutako C# motekin Win32 APIari deitzeko: lasterbide globalak, aktibatzen ez diren leihoak eta audioa.",
                     "Tresna bakoitza karpeta bat da bere manifestuarekin, instalazio- eta ezarpen-scriptekin eta bere txartelean erakusten duenarekin. Instalatzailea C#-eko exekutagarri txiki bat da eta GitHub Actions CIak argitaratzen ditu releaseak.",
+                ],
+            },
+        },
+    },
+    {
+        slug: "archivador",
+        type: "desktop",
+        category: "UtilitiesApplication",
+        logo: "/images/archivador/logo_square_round.webp",
+        phone: ["/images/archivador/Home_dark.webp", "/images/archivador/Home_dark.webp"],
+        gallery: [
+            {
+                src: "/images/archivador/tablet.webp",
+                shape: "wide",
+                caption: {
+                    es: "La app de Android en una tableta: tu espacio personal y los que compartes, con sus carpetas",
+                    en: "The Android app on a tablet: your personal space and the ones you share, with their folders",
+                    eu: "Android aplikazioa tableta batean: zure espazio pertsonala eta partekatzen dituzunak, beren karpetekin",
+                },
+            },
+            {
+                src: "/images/archivador/sync.webp",
+                shape: "phone",
+                caption: {
+                    es: "Carpetas del móvil sincronizadas con la nube: en los dos sentidos, solo subir o solo bajar",
+                    en: "Phone folders synced with the cloud: both ways, upload only or download only",
+                    eu: "Mugikorreko karpetak hodeiarekin sinkronizatuta: bi noranzkoetan, igo soilik edo jaitsi soilik",
+                },
+            },
+            {
+                src: "/images/archivador/camera.webp",
+                shape: "phone",
+                caption: {
+                    es: "Las fotos y vídeos de la cámara suben solos, por año y mes, solo con Wi-Fi o solo cargando si quieres",
+                    en: "Camera photos and videos upload by themselves, by year and month, on Wi-Fi only or while charging if you like",
+                    eu: "Kamerako argazkiak eta bideoak bere kabuz igotzen dira, urteka eta hilabeteka, nahi izanez gero wifiarekin edo kargatzen ari denean soilik",
+                },
+            },
+        ],
+        stack: ["OpenCloud", "Docker Compose", "Vue", "TypeScript", "Tauri", "Rust", "Expo", "Kotlin", "WebDAV", "TUS", "FastAPI", "Apache Tika"],
+        links: [
+            { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/ElArchivador-Setup.exe" },
+            { kind: "toolkit", href: "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe" },
+        ],
+        text: {
+            es: {
+                title: "El Archivador",
+                tagline: "Mi nube familiar en casa, con su web, una app de escritorio al estilo de MEGA y una app para Android",
+                description: "El Archivador, de Iker Lorente: nube familiar autoalojada sobre OpenCloud, con web propia, app de escritorio para Windows que sincroniza carpetas y app para Android.",
+                intro: [
+                    "El Archivador es el drive familiar que alojo en casa: una nube sobre OpenCloud en una Raspberry Pi, con nombre, aspecto y herramientas propias. Cada uno tiene su espacio personal, compartimos espacios en familia y se entra desde dentro y fuera de casa por un túnel de Cloudflare.",
+                    "A la web la acompañan una app de escritorio para Windows, como la de MEGA, que se instala sola o con PC Toolkit, y una app para Android que llegará pronto a Google Play. Las tres usan la misma cuenta y los mismos iconos de carpeta.",
+                ],
+                features: [
+                    "Web con aspecto propio: nombre, logo, pantalla de entrada y tres temas (Fresco, Noche y Archivo), toda en castellano",
+                    "Herramientas dentro de la nube: Crear PDF, Digitalizar (fotos de páginas a PDF con texto buscable), La Estantería y El Reproductor",
+                    "Búsqueda dentro de los documentos (PDF, Word…) e iconos de carpeta que se ven igual en la web, el escritorio y el móvil",
+                    "Escritorio: sube y baja rápido, arrastrando o con «Enviar a», con una cola que reanuda lo que se cortó y un panel en la bandeja",
+                    "Carpetas sincronizadas entre el PC o el móvil y la nube: en los dos sentidos, solo subir o solo bajar, guardando las dos versiones si hay conflicto",
+                    "Android: las fotos y vídeos de la cámara suben solos, se comparte desde cualquier app y se guardan archivos para tenerlos sin conexión",
+                    "Enlaces públicos con contraseña y, en las apps, una contraseña de aplicación revocable en lugar de la tuya; en casa, van por la red local",
+                ],
+                how: [
+                    "El servidor es OpenCloud en Docker Compose sobre una Raspberry Pi, con los archivos guardados tal cual en un NVMe, Apache Tika para buscar dentro de los documentos y un nginx que evita que el tráfico interno dé la vuelta por el túnel. Las extensiones de la web están hechas en Vue y TypeScript, y Digitalizar tiene su propio servicio en FastAPI con OCRmyPDF.",
+                    "La app de escritorio es Tauri 2 (Rust) con Vue y un motor de sincronización propio en Rust; habla WebDAV con la nube y sube en trozos reanudables con TUS. La de Android es una app de Expo con un WebView que enseña la interfaz en Vue, servida por un núcleo en Kotlin que lleva ese mismo motor portado, WorkManager para el segundo plano y un servicio en primer plano para las transferencias. El CI de PC Toolkit compila y publica el instalador de Windows.",
+                ],
+            },
+            en: {
+                title: "El Archivador",
+                tagline: "My family cloud at home, with its website, a MEGA-style desktop app and an Android app",
+                description: "El Archivador by Iker Lorente: a self-hosted family cloud on OpenCloud, with its own web UI, a Windows desktop app that syncs folders and an Android app.",
+                intro: [
+                    "El Archivador ('The Filing Cabinet') is the family drive I host at home: a cloud on OpenCloud running on a Raspberry Pi, with its own name, look and tools. Everyone has a personal space, we share spaces as a family, and it is reachable from inside and outside the house through a Cloudflare tunnel.",
+                    "Alongside the website there is a Windows desktop app, like MEGA's, that installs on its own or through PC Toolkit, and an Android app coming soon to Google Play. All three use the same account and the same folder icons.",
+                ],
+                features: [
+                    "A web UI with its own look: name, logo, sign-in page and three themes (Fresco, Noche and Archivo), fully in Spanish",
+                    "Tools inside the cloud: Create PDF, Digitise (photos of pages into PDFs with searchable text), La Estantería and El Reproductor",
+                    "Search inside documents (PDF, Word…) and folder icons that look the same on the web, the desktop and the phone",
+                    "Desktop: fast uploads and downloads, by dragging or with 'Send to', with a queue that resumes what was cut off and a panel in the tray",
+                    "Folders synced between the PC or the phone and the cloud: both ways, upload only or download only, keeping both versions on a conflict",
+                    "Android: camera photos and videos upload by themselves, sharing from any app and files kept for offline use",
+                    "Password-protected public links and, in the apps, a revocable app password instead of yours; at home, they go over the local network",
+                ],
+                how: [
+                    "The server is OpenCloud on Docker Compose on a Raspberry Pi, with files stored as they are on an NVMe drive, Apache Tika to search inside documents and an nginx that keeps internal traffic from looping through the tunnel. The web extensions are built with Vue and TypeScript, and Digitise has its own FastAPI service with OCRmyPDF.",
+                    "The desktop app is Tauri 2 (Rust) with Vue and a sync engine of my own in Rust; it talks WebDAV to the cloud and uploads in resumable chunks with TUS. The Android one is an Expo app with a WebView showing the Vue interface, served by a Kotlin core that carries the same engine ported over, WorkManager for background work and a foreground service for transfers. PC Toolkit's CI builds and publishes the Windows installer.",
+                ],
+            },
+            eu: {
+                title: "El Archivador",
+                tagline: "Nire familiaren hodeia etxean, bere webgunearekin, MEGA estiloko mahaigaineko aplikazio batekin eta Android aplikazio batekin",
+                description: "El Archivador, Iker Lorenterena: OpenCloud gaineko familia-hodei autoostatatua, web propioarekin, karpetak sinkronizatzen dituen Windowserako mahaigaineko aplikazioarekin eta Android aplikazioarekin.",
+                intro: [
+                    "El Archivador etxean ostatatzen dudan familiaren drivea da: OpenCloud gaineko hodei bat Raspberry Pi batean, izen, itxura eta tresna propioekin. Bakoitzak bere espazio pertsonala du, familian espazioak partekatzen ditugu eta etxe barrutik zein kanpotik sartzen da Cloudflare tunel baten bidez.",
+                    "Webarekin batera, Windowserako mahaigaineko aplikazio bat dago, MEGArena bezalakoa, bakarrik edo PC Toolkitekin instalatzen dena, eta laster Google Playra iritsiko den Android aplikazio bat. Hirurek kontu bera eta karpeta-ikono berberak erabiltzen dituzte.",
+                ],
+                features: [
+                    "Itxura propioko weba: izena, logoa, sarrera-pantaila eta hiru gai (Fresco, Noche eta Archivo), osorik gaztelaniaz",
+                    "Tresnak hodeiaren barruan: Crear PDF, Digitalizar (orrien argazkiak testu bilagarria duten PDF bihurtzen ditu), La Estantería eta El Reproductor",
+                    "Dokumentuen barruko bilaketa (PDF, Word…) eta karpeta-ikonoak, berdin ikusten direnak webean, mahaigainean eta mugikorrean",
+                    "Mahaigaina: igoera eta jaitsiera azkarrak, arrastatuz edo «Bidali» menutik, etendakoa berreskuratzen duen ilara batekin eta erretiluko panel batekin",
+                    "Karpetak PCaren edo mugikorraren eta hodeiaren artean sinkronizatuta: bi noranzkoetan, igo soilik edo jaitsi soilik, gatazka badago bi bertsioak gordez",
+                    "Android: kamerako argazkiak eta bideoak bere kabuz igotzen dira, edozein aplikaziotatik partekatzen da eta fitxategiak konexiorik gabe izateko gordetzen dira",
+                    "Pasahitzdun esteka publikoak eta, aplikazioetan, zurea ez den aplikazio-pasahitz ezeztagarri bat; etxean, sare lokaletik doaz",
+                ],
+                how: [
+                    "Zerbitzaria OpenCloud da, Docker Composerekin Raspberry Pi batean, fitxategiak dauden bezala NVMe batean gordeta, Apache Tika dokumentuen barruan bilatzeko eta barneko trafikoak tuneletik bira eman ez dezan nginx bat. Webaren luzapenak Vue eta TypeScriptekin eginda daude, eta Digitalizar-ek bere FastAPI zerbitzua du OCRmyPDFrekin.",
+                    "Mahaigaineko aplikazioa Tauri 2 (Rust) da Vuerekin eta Rusteko sinkronizazio-motor propio batekin; hodeiarekin WebDAV bidez hitz egiten du eta TUSekin zati berreskuragarritan igotzen du. Androidekoa Expo aplikazio bat da, Vueko interfazea erakusten duen WebView batekin, motor bera ekarrita duen Kotlineko nukleo batek zerbitzatua, WorkManager bigarren planorako eta lehen planoko zerbitzu bat transferentzietarako. PC Toolkiten CIak Windowseko instalatzailea konpilatu eta argitaratzen du.",
                 ],
             },
         },
