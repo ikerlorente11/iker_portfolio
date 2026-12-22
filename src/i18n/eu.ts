@@ -126,6 +126,10 @@ export const eu = {
             title: "El Reproductor",
             description: "Windowserako bertsioa: zure karpetak, zure hodeia eta zure liburutegiak, beti gainean dagoen mini erreproduzitzaile batekin",
         },
+        partidas: {
+            title: "Partidas",
+            description: "Zure jokoetako partida gordeen historia: Steam, Epic eta emuladoreetakoak kopiatzen ditu, eta edozein puntutara itzultzen edo adar bat sortzen uzten dizu",
+        },
     },
     footer: {
         rights: "Eskubide guztiak erreserbatuta",

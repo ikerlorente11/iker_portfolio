@@ -126,6 +126,10 @@ export const es = {
             title: "El Reproductor",
             description: "La versión para Windows: tus carpetas, tu nube y tus bibliotecas, con un mini reproductor siempre encima",
         },
+        partidas: {
+            title: "Partidas",
+            description: "El historial de tus partidas guardadas: copia las de Steam, Epic y emuladores, y te deja volver a cualquier punto o abrir una rama",
+        },
     },
     footer: {
         rights: "Todos los derechos reservados",

@@ -881,7 +881,7 @@ export const projects: Project[] = [
                 description: "PC Toolkit, de Iker Lorente: utilidades para Windows (audio, barra de tareas, buscador, traductor, juegos…) con un instalador y un gestor en la bandeja al estilo PowerToys. PowerShell y WPF.",
                 intro: [
                     "PC Toolkit es mi colección de pequeñas utilidades para Windows con un solo instalador y un gestor en la bandeja del sistema, al estilo de PowerToys, para activarlas, configurarlas, instalarlas o quitarlas.",
-                    "Funciona en Windows 10 y 11 sin permisos de administrador y sin instalar nada aparte de PowerShell, que ya viene con Windows. Desde él también se instalan y actualizan las versiones de escritorio de La Estantería, El Puntero, El Reproductor y El Archivador.",
+                    "Funciona en Windows 10 y 11 sin permisos de administrador y sin instalar nada aparte de PowerShell, que ya viene con Windows. Desde él también se instalan y actualizan las versiones de escritorio de La Estantería, El Puntero, El Reproductor y El Archivador, y también Partidas.",
                 ],
                 features: [
                     "Audio AutoSwitch: cambia la salida de audio al conectar auriculares y vuelve a la anterior al desconectarlos",
@@ -902,7 +902,7 @@ export const projects: Project[] = [
                 description: "PC Toolkit by Iker Lorente: Windows utilities (audio, taskbar, file search, translator, games…) with one installer and a PowerToys-style tray manager. PowerShell and WPF.",
                 intro: [
                     "PC Toolkit is my collection of small Windows utilities with a single installer and a manager in the system tray, PowerToys-style, to turn them on, configure, install or remove them.",
-                    "It runs on Windows 10 and 11 with no admin rights and nothing to install besides PowerShell, which ships with Windows. It also installs and updates the desktop versions of La Estantería, El Puntero, El Reproductor and El Archivador.",
+                    "It runs on Windows 10 and 11 with no admin rights and nothing to install besides PowerShell, which ships with Windows. It also installs and updates the desktop versions of La Estantería, El Puntero, El Reproductor and El Archivador, as well as Partidas.",
                 ],
                 features: [
                     "Audio AutoSwitch: switches the audio output when headphones connect and goes back when they disconnect",
@@ -923,7 +923,7 @@ export const projects: Project[] = [
                 description: "PC Toolkit, Iker Lorenterena: Windowserako utilitateak (audioa, ataza-barra, bilatzailea, itzultzailea, jokoak…) instalatzaile batekin eta PowerToys estiloko erretiluko kudeatzailearekin. PowerShell eta WPF.",
                 intro: [
                     "PC Toolkit Windowserako utilitate txikien nire bilduma da, instalatzaile bakarrarekin eta sistema-erretiluko kudeatzaile batekin, PowerToysen estiloan, horiek aktibatu, konfiguratu, instalatu edo kentzeko.",
-                    "Windows 10 eta 11n dabil, administratzaile-baimenik gabe eta PowerShell ez den beste ezer instalatu gabe. La Estantería, El Puntero, El Reproductor eta El Archivadorren mahaigaineko bertsioak ere hortik instalatu eta eguneratzen dira.",
+                    "Windows 10 eta 11n dabil, administratzaile-baimenik gabe eta PowerShell ez den beste ezer instalatu gabe. La Estantería, El Puntero, El Reproductor eta El Archivadorren mahaigaineko bertsioak eta Partidas ere hortik instalatu eta eguneratzen dira.",
                 ],
                 features: [
                     "Audio AutoSwitch: entzungailuak konektatzean audio-irteera aldatzen du eta deskonektatzean aurrekora itzultzen da",
@@ -1045,6 +1045,98 @@ export const projects: Project[] = [
                 how: [
                     "Zerbitzaria OpenCloud da, Docker Composerekin Raspberry Pi batean, fitxategiak dauden bezala NVMe batean gordeta, Apache Tika dokumentuen barruan bilatzeko eta barneko trafikoak tuneletik bira eman ez dezan nginx bat. Webaren luzapenak Vue eta TypeScriptekin eginda daude, eta Digitalizar-ek bere FastAPI zerbitzua du OCRmyPDFrekin.",
                     "Mahaigaineko aplikazioa Tauri 2 (Rust) da Vuerekin eta Rusteko sinkronizazio-motor propio batekin; hodeiarekin WebDAV bidez hitz egiten du eta TUSekin zati berreskuragarritan igotzen du. Androidekoa Expo aplikazio bat da, Vueko interfazea erakusten duen WebView batekin, motor bera ekarrita duen Kotlineko nukleo batek zerbitzatua, WorkManager bigarren planorako eta lehen planoko zerbitzu bat transferentzietarako. PC Toolkiten CIak Windowseko instalatzailea konpilatu eta argitaratzen du.",
+                ],
+            },
+        },
+    },
+    {
+        slug: "partidas",
+        type: "desktop",
+        category: "UtilitiesApplication",
+        logo: "/images/partidas/logo_square_round.webp",
+        screenshot: "/images/partidas/desktop.webp",
+        gallery: [
+            {
+                src: "/images/partidas/timeline.webp",
+                shape: "wide",
+                caption: {
+                    es: "La línea de tiempo de un juego: puntos con nombre, etiquetas y nota, y una rama por cada final",
+                    en: "The timeline of a game: points with a name, tags and a note, and a branch for each ending",
+                    eu: "Joko baten denbora-lerroa: izena, etiketak eta oharra dituzten puntuak, eta adar bat amaiera bakoitzeko",
+                },
+            },
+        ],
+        stack: ["Tauri", "Rust", "Vue", "TypeScript", "PowerShell", "C#", "Ludusavi", "GitHub Actions"],
+        links: [
+            { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/Partidas-Setup.exe" },
+            { kind: "toolkit", href: "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe" },
+            { kind: "github", href: "https://github.com/ikerlorente11/pc-toolkit/tree/main/tools/saves" },
+        ],
+        text: {
+            es: {
+                title: "Partidas",
+                tagline: "El historial de las partidas guardadas de tus juegos, con ramas como en Git",
+                description: "Partidas, de Iker Lorente: app para Windows que guarda el historial de las partidas de Steam, Epic, otras tiendas y emuladores, y te deja volver a cualquier punto o abrir ramas.",
+                intro: [
+                    "Partidas busca las partidas guardadas de los juegos del PC, sean de Steam, de Epic, de otras tiendas o de emuladores, y las va copiando con historial. Si una se estropea, o quieres repetir un tramo, vuelves al punto que elijas.",
+                    "Cada juego tiene una línea de tiempo dibujada como en Git: los puntos llevan nombre, etiquetas y notas, y desde cualquiera se puede abrir una rama para probar otra decisión sin perder la partida principal.",
+                ],
+                features: [
+                    "Biblioteca por plataforma, con carátulas, buscador y filtro por etiquetas",
+                    "Copias automáticas: cuando cambian las partidas de un juego y llevan un rato quietas, guarda una versión nueva",
+                    "Volver a cualquier punto: antes guarda cómo está todo ahora y no deja hacerlo con el emulador o el juego de Steam abierto",
+                    "Ramas para otro final u otra forma de jugar, y cambio de una a otra con un clic",
+                    "Nombres, notas y etiquetas (Historia terminada, 100 %, Antes del jefe… o las tuyas); lo que lleva alguno no se borra nunca",
+                    "Más de veinte emuladores, de PCSX2 y Dolphin a RPCS3 y RetroArch, y carpetas añadidas a mano",
+                    "Copias en .zip normales, en la carpeta que elijas; funciona sola o con PC Toolkit y se actualiza sola",
+                ],
+                how: [
+                    "La app es Tauri 2, con el núcleo en Rust y la interfaz en Vue y TypeScript. El motor que copia, restaura y lleva las ramas está escrito en PowerShell y va dentro del instalador; un vigilante con un tipo en C# escucha los cambios en las carpetas mientras la app está en la bandeja.",
+                    "Las partidas de los juegos de PC las localiza Ludusavi, un proyecto libre que se descarga la primera vez comprobando su huella; las de los emuladores las busca un detector propio. El CI de GitHub Actions compila y publica el instalador de cada versión.",
+                ],
+            },
+            en: {
+                title: "Partidas",
+                tagline: "A history for your game saves, with Git-style branches",
+                description: "Partidas by Iker Lorente: a Windows app that keeps a history of your saves from Steam, Epic, other stores and emulators, and lets you go back to any point or branch off.",
+                intro: [
+                    "Partidas ('Saved games') finds the saves of the games on your PC, whether they come from Steam, Epic, other stores or emulators, and keeps backing them up with a history. If one gets corrupted, or you want to replay a stretch, you go back to the point you choose.",
+                    "Each game has a timeline drawn like a Git graph: points carry a name, tags and notes, and you can branch off from any of them to try another decision without losing your main run.",
+                ],
+                features: [
+                    "Library by platform, with cover art, search and tag filters",
+                    "Automatic backups: when a game's saves change and then stay quiet for a while, a new version is stored",
+                    "Go back to any point: the current state is saved first, and it won't do it while the emulator or the Steam game is open",
+                    "Branches for another ending or another way to play, switching between them with one click",
+                    "Names, notes and tags (Story finished, 100%, Before the boss… or your own); anything carrying one is never deleted",
+                    "More than twenty emulators, from PCSX2 and Dolphin to RPCS3 and RetroArch, plus folders added by hand",
+                    "Backups are plain .zip files in the folder you choose; it works on its own or with PC Toolkit, and updates itself",
+                ],
+                how: [
+                    "The app is Tauri 2, with a Rust core and a Vue and TypeScript interface. The engine that backs up, restores and handles branches is written in PowerShell and ships inside the installer; a watcher with a C# type listens for folder changes while the app sits in the tray.",
+                    "PC game saves are located by Ludusavi, an open source project downloaded on first run with its hash verified; emulator saves are found by a detector of my own. GitHub Actions CI builds and publishes the installer of each version.",
+                ],
+            },
+            eu: {
+                title: "Partidas",
+                tagline: "Zure jokoetako partida gordeen historia, Git-en bezalako adarrekin",
+                description: "Partidas, Iker Lorenterena: Steam, Epic, beste denda batzuetako eta emuladoreetako partiden historia gordetzen duen Windowserako aplikazioa, edozein puntutara itzultzeko edo adarrak sortzeko.",
+                intro: [
+                    "Partidas aplikazioak PCko jokoen partida gordeak bilatzen ditu, Steam, Epic, beste denda batzuk edo emuladoreak izan, eta historiarekin kopiatzen ditu. Bat hondatzen bada, edo zati bat errepikatu nahi baduzu, aukeratzen duzun puntura itzultzen zara.",
+                    "Joko bakoitzak Git-en bezala marraztutako denbora-lerro bat du: puntuek izena, etiketak eta oharrak dituzte, eta edozeinetatik adar bat sor daiteke beste erabaki bat probatzeko, partida nagusia galdu gabe.",
+                ],
+                features: [
+                    "Liburutegia plataformaka, azalekin, bilatzailearekin eta etiketen araberako iragazkiarekin",
+                    "Kopia automatikoak: joko baten partidak aldatu eta une batez geldirik daudenean, bertsio berri bat gordetzen du",
+                    "Edozein puntutara itzuli: lehenik oraingo egoera gordetzen du, eta ez du uzten emuladorea edo Steameko jokoa irekita dagoela egiten",
+                    "Adarrak beste amaiera baterako edo beste modu batera jokatzeko, eta batetik bestera klik bakarrean aldatzea",
+                    "Izenak, oharrak eta etiketak (Istorioa amaituta, % 100, Buruzagiaren aurretik… edo zeureak); horietakoren bat duena ez da inoiz ezabatzen",
+                    "Hogei emuladore baino gehiago, PCSX2 eta Dolphinetik RPCS3 eta RetroArchera, eta eskuz gehitutako karpetak",
+                    "Kopiak .zip arruntak dira, zuk aukeratutako karpetan; bakarrik edo PC Toolkitekin dabil eta bere kabuz eguneratzen da",
+                ],
+                how: [
+                    "Aplikazioa Tauri 2 da, nukleoa Rusten eta interfazea Vue eta TypeScripten. Kopiatu, leheneratu eta adarrak kudeatzen dituen motorra PowerShellen idatzita dago eta instalatzailearen barruan doa; C#-eko mota bat duen zaintzaile batek karpetetako aldaketak entzuten ditu aplikazioa erretiluan dagoen bitartean.",
+                    "PCko jokoen partidak Ludusavik aurkitzen ditu, lehen aldian bere hash-a egiaztatuta deskargatzen den proiektu libre batek; emuladoreenak neuk egindako detektagailu batek bilatzen ditu. GitHub Actions CIak bertsio bakoitzaren instalatzailea konpilatu eta argitaratzen du.",
                 ],
             },
         },

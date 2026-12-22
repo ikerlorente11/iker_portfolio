@@ -126,6 +126,10 @@ export const en = {
             title: "El Reproductor",
             description: "The Windows version: your folders, your cloud and your libraries, with an always-on-top mini player",
         },
+        partidas: {
+            title: "Partidas",
+            description: "A history for your game saves: it backs up Steam, Epic and emulator saves and lets you go back to any point or branch off",
+        },
     },
     footer: {
         rights: "All rights reserved",

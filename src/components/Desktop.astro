@@ -13,7 +13,7 @@ const d = t.desktop;
 
 // Apps de escritorio para Windows, en un carrusel como el de webs y apps Android. Se renderiza
 // dentro de la sección Projects. Cada tarjeta lleva a su página de detalle; las descargas van en
-// enlaces aparte: La Estantería, El Puntero y El Reproductor tienen instalador propio y también se instalan con PC
+// enlaces aparte: La Estantería, El Puntero, El Reproductor y Partidas tienen instalador propio y también se instalan con PC
 // Toolkit. El enlace descarga el .exe directamente: la CI de pc-toolkit copia el instalador de cada versión, con
 // nombre fijo, a su release «descargas» (así nadie tiene que buscarlo entre las releases de GitHub).
 const TOOLKIT = "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe";
@@ -51,6 +51,14 @@ const apps = [
         stack: "Tauri · Vue",
         downloads: [{ label: d.installer, href: installer("ElReproductor") }, { label: d.withToolkit, href: TOOLKIT }],
         text: d.reproductor,
+    },
+    {
+        key: "partidas",
+        logo: "/images/partidas/logo_square_round.webp",
+        screenshot: "/images/partidas/desktop.webp",
+        stack: "Tauri · Vue",
+        downloads: [{ label: d.installer, href: installer("Partidas") }, { label: d.withToolkit, href: TOOLKIT }],
+        text: d.partidas,
     },
 ];
 ---

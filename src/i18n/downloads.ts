@@ -10,7 +10,7 @@ import type { Locale } from "./index";
 
 export type VersionSource = { kind: "apk"; app: string } | { kind: "windows"; tag: string };
 
-const WINDOWS: Record<string, string> = { LaEstanteria: "estanteria", ElPuntero: "puntero", ElReproductor: "reproductor", ElArchivador: "archivador" };
+const WINDOWS: Record<string, string> = { LaEstanteria: "estanteria", ElPuntero: "puntero", ElReproductor: "reproductor", ElArchivador: "archivador", Partidas: "partidas" };
 
 /** De qué lista salen las demás versiones de una descarga, por su enlace (null: no tiene). */
 export function versionsOf(href: string): VersionSource | null {
