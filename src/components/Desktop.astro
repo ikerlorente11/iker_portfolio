@@ -11,13 +11,14 @@ const { lang } = Astro.props;
 const t = getTranslations(lang);
 const d = t.desktop;
 
-// Apps de escritorio para Windows, en un carrusel como el de webs y apps Android. Se renderiza
+// Apps de escritorio (todas para Windows; Partidas, también para Linux), en un carrusel como el de webs y apps Android. Se renderiza
 // dentro de la sección Projects. Cada tarjeta lleva a su página de detalle; las descargas van en
 // enlaces aparte: La Estantería, El Puntero, El Reproductor y Partidas tienen instalador propio y también se instalan con PC
 // Toolkit. El enlace descarga el .exe directamente: la CI de pc-toolkit copia el instalador de cada versión, con
 // nombre fijo, a su release «descargas» (así nadie tiene que buscarlo entre las releases de GitHub).
 const TOOLKIT = "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe";
 const installer = (name: string) => `https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/${name}-Setup.exe`;
+const appImage = (name: string) => `https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/${name}.AppImage`;
 
 const apps = [
     {
@@ -57,7 +58,8 @@ const apps = [
         logo: "/images/partidas/logo_square_round.webp",
         screenshot: "/images/partidas/desktop.webp",
         stack: "Tauri · Vue",
-        downloads: [{ label: d.installer, href: installer("Partidas") }, { label: d.withToolkit, href: TOOLKIT }],
+        platform: d.platformLinux,
+        downloads: [{ label: d.installer, href: installer("Partidas") }, { label: d.linux, href: appImage("Partidas") }, { label: d.withToolkit, href: TOOLKIT }],
         text: d.partidas,
     },
 ];
@@ -85,7 +87,7 @@ const apps = [
                                 <div class="desk-shot">
                                     <img
                                         src={app.screenshot}
-                                        alt={`${app.text.title} — ${d.platform}`}
+                                        alt={`${app.text.title} — ${app.platform ?? d.platform}`}
                                         width="1200"
                                         height="750"
                                         loading="lazy"
@@ -98,7 +100,7 @@ const apps = [
                                         <img src={app.logo} alt={app.text.title} class="desk-logo" width="52" height="52" loading="lazy" />
                                         <div>
                                             <h3 class="desk-name">{app.text.title}</h3>
-                                            <span class="desk-platform">{d.platform} · {app.stack}</span>
+                                            <span class="desk-platform">{app.platform ?? d.platform} · {app.stack}</span>
                                         </div>
                                     </div>
                                     <p class="desk-desc">{app.text.description}</p>
@@ -106,8 +108,8 @@ const apps = [
                             </a>
                             <div class="desk-downloads">
                                 {app.downloads.map((dl, i) =>
-                                    // la primera, la de la app (con sus otras versiones); «Con PC Toolkit», un enlace sin más
-                                    i === 0 ? (
+                                    // las de la app (con sus otras versiones); «Con PC Toolkit», un enlace sin más
+                                    i === 0 || dl.label === d.linux ? (
                                         <DownloadButton href={dl.href} lang={lang} variant="pill">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
                                             {dl.label}

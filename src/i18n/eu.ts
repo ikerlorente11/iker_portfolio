@@ -110,6 +110,8 @@ export const eu = {
         withToolkit: "PC Toolkitekin",
         github: "GitHuben ikusi",
         platform: "Windows",
+        platformLinux: "Windows eta Linux",
+        linux: "Linuxerako AppImagea",
         pctoolkit: {
             title: "PC Toolkit",
             description: "Windowserako utilitateak instalatzaile bakarrarekin eta erretiluko kudeatzailearekin: audioa, ataza-barra, bilatzailea, itzultzailea eta jokoak",

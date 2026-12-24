@@ -19,7 +19,7 @@ const ui = downloadUi[lang];
 const id = `dl-${Math.random().toString(36).slice(2, 10)}`;
 const allUrl = source?.kind === "apk"
     ? "https://github.com/ikerlorente11/iker_portfolio/releases/tag/apks"
-    : `https://github.com/ikerlorente11/pc-toolkit/releases?q=${source?.kind === "windows" && source.tag !== "v" ? source.tag : "PCToolkit"}&expanded=true`;
+    : `https://github.com/ikerlorente11/pc-toolkit/releases?q=${source && source.kind !== "apk" && source.tag !== "v" ? source.tag : "PCToolkit"}&expanded=true`;
 ---
 
 <span class:list={["dl", `dl-${variant}`, { primary, "dl-split": source }]}>
@@ -105,7 +105,7 @@ const allUrl = source?.kind === "apk"
             if (r.draft || r.prerelease || !tag.startsWith(key)) return [];
             const name = tag.slice(key.length);
             if (!/^\d/.test(name)) return [];
-            const asset = (r.assets || []).find((a: any) => (key === "v" ? a.name === "PCToolkit-Setup.exe" : /setup\.exe$/i.test(a.name)));
+            const asset = (r.assets || []).find((a: any) => (kind === "linux" ? /\.AppImage$/.test(a.name) : key === "v" ? a.name === "PCToolkit-Setup.exe" : /setup\.exe$/i.test(a.name)));
             return asset ? [{ name, url: asset.browser_download_url, date: r.published_at, size: asset.size, latest: false }] : [];
         }).sort((a, b) => newer(a.name, b.name));
         if (list[0]) list[0].latest = true;

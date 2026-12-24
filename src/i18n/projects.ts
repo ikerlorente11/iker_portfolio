@@ -6,7 +6,7 @@ import type { Locale } from "./index";
 // la página, el índice y el sitemap se generan solos.
 
 export interface ProjectLink {
-    kind: "play" | "web" | "github" | "download" | "apk" | "toolkit";
+    kind: "play" | "web" | "github" | "download" | "apk" | "toolkit" | "linux";
     href: string;
 }
 
@@ -978,16 +978,17 @@ export const projects: Project[] = [
         stack: ["OpenCloud", "Docker Compose", "Vue", "TypeScript", "Tauri", "Rust", "Expo", "Kotlin", "WebDAV", "TUS", "FastAPI", "Apache Tika"],
         links: [
             { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/ElArchivador-Setup.exe" },
+            { kind: "linux", href: "https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/ElArchivador.AppImage" },
             { kind: "toolkit", href: "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe" },
         ],
         text: {
             es: {
                 title: "El Archivador",
                 tagline: "Mi nube familiar en casa, con su web, una app de escritorio al estilo de MEGA y una app para Android",
-                description: "El Archivador, de Iker Lorente: nube familiar autoalojada sobre OpenCloud, con web propia, app de escritorio para Windows que sincroniza carpetas y app para Android.",
+                description: "El Archivador, de Iker Lorente: nube familiar autoalojada sobre OpenCloud, con web propia, app de escritorio para Windows y Linux que sincroniza carpetas y app para Android.",
                 intro: [
                     "El Archivador es el drive familiar que alojo en casa: una nube sobre OpenCloud en una Raspberry Pi, con nombre, aspecto y herramientas propias. Cada uno tiene su espacio personal, compartimos espacios en familia y se entra desde dentro y fuera de casa por un túnel de Cloudflare.",
-                    "A la web la acompañan una app de escritorio para Windows, como la de MEGA, que se instala sola o con PC Toolkit, y una app para Android que llegará pronto a Google Play. Las tres usan la misma cuenta y los mismos iconos de carpeta.",
+                    "A la web la acompañan una app de escritorio como la de MEGA, para Windows (sola o con PC Toolkit) y para Linux, también en la Steam Deck, y una app para Android que llegará pronto a Google Play. Las tres usan la misma cuenta y los mismos iconos de carpeta.",
                 ],
                 features: [
                     "Web con aspecto propio: nombre, logo, pantalla de entrada y tres temas (Fresco, Noche y Archivo), toda en castellano",
@@ -1000,16 +1001,16 @@ export const projects: Project[] = [
                 ],
                 how: [
                     "El servidor es OpenCloud en Docker Compose sobre una Raspberry Pi, con los archivos guardados tal cual en un NVMe, Apache Tika para buscar dentro de los documentos y un nginx que evita que el tráfico interno dé la vuelta por el túnel. Las extensiones de la web están hechas en Vue y TypeScript, y Digitalizar tiene su propio servicio en FastAPI con OCRmyPDF.",
-                    "La app de escritorio es Tauri 2 (Rust) con Vue y un motor de sincronización propio en Rust; habla WebDAV con la nube y sube en trozos reanudables con TUS. La de Android es una app de Expo con un WebView que enseña la interfaz en Vue, servida por un núcleo en Kotlin que lleva ese mismo motor portado, WorkManager para el segundo plano y un servicio en primer plano para las transferencias. El CI de PC Toolkit compila y publica el instalador de Windows.",
+                    "La app de escritorio es Tauri 2 (Rust) con Vue y un motor de sincronización propio en Rust; habla WebDAV con la nube y sube en trozos reanudables con TUS. La de Android es una app de Expo con un WebView que enseña la interfaz en Vue, servida por un núcleo en Kotlin que lleva ese mismo motor portado, WorkManager para el segundo plano y un servicio en primer plano para las transferencias. El CI de PC Toolkit compila y publica el instalador de Windows y el AppImage de Linux, donde un servicio de systemd sigue sincronizando con la ventana cerrada.",
                 ],
             },
             en: {
                 title: "El Archivador",
                 tagline: "My family cloud at home, with its website, a MEGA-style desktop app and an Android app",
-                description: "El Archivador by Iker Lorente: a self-hosted family cloud on OpenCloud, with its own web UI, a Windows desktop app that syncs folders and an Android app.",
+                description: "El Archivador by Iker Lorente: a self-hosted family cloud on OpenCloud, with its own web UI, a Windows and Linux desktop app that syncs folders and an Android app.",
                 intro: [
                     "El Archivador ('The Filing Cabinet') is the family drive I host at home: a cloud on OpenCloud running on a Raspberry Pi, with its own name, look and tools. Everyone has a personal space, we share spaces as a family, and it is reachable from inside and outside the house through a Cloudflare tunnel.",
-                    "Alongside the website there is a Windows desktop app, like MEGA's, that installs on its own or through PC Toolkit, and an Android app coming soon to Google Play. All three use the same account and the same folder icons.",
+                    "Alongside the website there is a desktop app like MEGA's, for Windows (on its own or through PC Toolkit) and for Linux, Steam Deck included, and an Android app coming soon to Google Play. All three use the same account and the same folder icons.",
                 ],
                 features: [
                     "A web UI with its own look: name, logo, sign-in page and three themes (Fresco, Noche and Archivo), fully in Spanish",
@@ -1022,16 +1023,16 @@ export const projects: Project[] = [
                 ],
                 how: [
                     "The server is OpenCloud on Docker Compose on a Raspberry Pi, with files stored as they are on an NVMe drive, Apache Tika to search inside documents and an nginx that keeps internal traffic from looping through the tunnel. The web extensions are built with Vue and TypeScript, and Digitise has its own FastAPI service with OCRmyPDF.",
-                    "The desktop app is Tauri 2 (Rust) with Vue and a sync engine of my own in Rust; it talks WebDAV to the cloud and uploads in resumable chunks with TUS. The Android one is an Expo app with a WebView showing the Vue interface, served by a Kotlin core that carries the same engine ported over, WorkManager for background work and a foreground service for transfers. PC Toolkit's CI builds and publishes the Windows installer.",
+                    "The desktop app is Tauri 2 (Rust) with Vue and a sync engine of my own in Rust; it talks WebDAV to the cloud and uploads in resumable chunks with TUS. The Android one is an Expo app with a WebView showing the Vue interface, served by a Kotlin core that carries the same engine ported over, WorkManager for background work and a foreground service for transfers. PC Toolkit's CI builds and publishes the Windows installer and the Linux AppImage, where a systemd service keeps syncing with the window closed.",
                 ],
             },
             eu: {
                 title: "El Archivador",
                 tagline: "Nire familiaren hodeia etxean, bere webgunearekin, MEGA estiloko mahaigaineko aplikazio batekin eta Android aplikazio batekin",
-                description: "El Archivador, Iker Lorenterena: OpenCloud gaineko familia-hodei autoostatatua, web propioarekin, karpetak sinkronizatzen dituen Windowserako mahaigaineko aplikazioarekin eta Android aplikazioarekin.",
+                description: "El Archivador, Iker Lorenterena: OpenCloud gaineko familia-hodei autoostatatua, web propioarekin, karpetak sinkronizatzen dituen Windows eta Linuxerako mahaigaineko aplikazioarekin eta Android aplikazioarekin.",
                 intro: [
                     "El Archivador etxean ostatatzen dudan familiaren drivea da: OpenCloud gaineko hodei bat Raspberry Pi batean, izen, itxura eta tresna propioekin. Bakoitzak bere espazio pertsonala du, familian espazioak partekatzen ditugu eta etxe barrutik zein kanpotik sartzen da Cloudflare tunel baten bidez.",
-                    "Webarekin batera, Windowserako mahaigaineko aplikazio bat dago, MEGArena bezalakoa, bakarrik edo PC Toolkitekin instalatzen dena, eta laster Google Playra iritsiko den Android aplikazio bat. Hirurek kontu bera eta karpeta-ikono berberak erabiltzen dituzte.",
+                    "Webarekin batera, mahaigaineko aplikazio bat dago, MEGArena bezalakoa, Windowserako (bakarrik edo PC Toolkitekin) eta Linuxerako, Steam Deckean ere bai, eta laster Google Playra iritsiko den Android aplikazio bat. Hirurek kontu bera eta karpeta-ikono berberak erabiltzen dituzte.",
                 ],
                 features: [
                     "Itxura propioko weba: izena, logoa, sarrera-pantaila eta hiru gai (Fresco, Noche eta Archivo), osorik gaztelaniaz",
@@ -1069,6 +1070,7 @@ export const projects: Project[] = [
         stack: ["Tauri", "Rust", "Vue", "TypeScript", "PowerShell", "C#", "Ludusavi", "GitHub Actions"],
         links: [
             { kind: "download", href: "https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/Partidas-Setup.exe" },
+            { kind: "linux", href: "https://github.com/ikerlorente11/pc-toolkit/releases/download/descargas/Partidas.AppImage" },
             { kind: "toolkit", href: "https://github.com/ikerlorente11/pc-toolkit/releases/latest/download/PCToolkit-Setup.exe" },
             { kind: "github", href: "https://github.com/ikerlorente11/pc-toolkit/tree/main/tools/saves" },
         ],
@@ -1076,9 +1078,9 @@ export const projects: Project[] = [
             es: {
                 title: "Partidas",
                 tagline: "El historial de las partidas guardadas de tus juegos, con ramas como en Git",
-                description: "Partidas, de Iker Lorente: app para Windows que guarda el historial de las partidas de Steam, Epic, otras tiendas y emuladores, y te deja volver a cualquier punto o abrir ramas.",
+                description: "Partidas, de Iker Lorente: app para Windows y Linux que guarda el historial de las partidas de Steam, Epic, otras tiendas y emuladores, y te deja volver a cualquier punto o abrir ramas.",
                 intro: [
-                    "Partidas busca las partidas guardadas de los juegos del PC, sean de Steam, de Epic, de otras tiendas o de emuladores, y las va copiando con historial. Si una se estropea, o quieres repetir un tramo, vuelves al punto que elijas.",
+                    "Partidas busca las partidas guardadas de los juegos del PC o de la Steam Deck, sean de Steam, de Epic, de otras tiendas o de emuladores, y las va copiando con historial. Si una se estropea, o quieres repetir un tramo, vuelves al punto que elijas.",
                     "Cada juego tiene una línea de tiempo dibujada como en Git: los puntos llevan nombre, etiquetas y notas, y desde cualquiera se puede abrir una rama para probar otra decisión sin perder la partida principal.",
                 ],
                 features: [
@@ -1088,19 +1090,20 @@ export const projects: Project[] = [
                     "Ramas para otro final u otra forma de jugar, y cambio de una a otra con un clic",
                     "Nombres, notas y etiquetas (Historia terminada, 100 %, Antes del jefe… o las tuyas); lo que lleva alguno no se borra nunca",
                     "Más de veinte emuladores, de PCSX2 y Dolphin a RPCS3 y RetroArch, y carpetas añadidas a mano",
-                    "Copias en .zip normales, en la carpeta que elijas; funciona sola o con PC Toolkit y se actualiza sola",
+                    "Un solo historial entre equipos: con la carpeta de las copias en tu nube, lo que juegas en la Steam Deck sigue en el PC y al revés; si has jugado en los dos por separado, eliges con cuál seguir",
+                    "Copias en .zip normales, en la carpeta que elijas; en Windows funciona sola o con PC Toolkit, en Linux es un AppImage, y se actualiza sola",
                 ],
                 how: [
-                    "La app es Tauri 2, con el núcleo en Rust y la interfaz en Vue y TypeScript. El motor que copia, restaura y lleva las ramas está escrito en PowerShell y va dentro del instalador; un vigilante con un tipo en C# escucha los cambios en las carpetas mientras la app está en la bandeja.",
-                    "Las partidas de los juegos de PC las localiza Ludusavi, un proyecto libre que se descarga la primera vez comprobando su huella; las de los emuladores las busca un detector propio. El CI de GitHub Actions compila y publica el instalador de cada versión.",
+                    "La app es Tauri 2, con el núcleo en Rust y la interfaz en Vue y TypeScript. El motor que copia, restaura y lleva las ramas está escrito en PowerShell en Windows y en Rust en Linux, con los mismos archivos; un vigilante escucha los cambios en las carpetas desde la bandeja o, en Linux, desde un servicio de systemd.",
+                    "Las partidas de los juegos de PC las localiza Ludusavi, un proyecto libre que se descarga la primera vez comprobando su huella; las de los emuladores las busca un detector propio. El CI de GitHub Actions compila y publica el instalador de Windows y el AppImage de Linux de cada versión.",
                 ],
             },
             en: {
                 title: "Partidas",
                 tagline: "A history for your game saves, with Git-style branches",
-                description: "Partidas by Iker Lorente: a Windows app that keeps a history of your saves from Steam, Epic, other stores and emulators, and lets you go back to any point or branch off.",
+                description: "Partidas by Iker Lorente: a Windows and Linux app that keeps a history of your saves from Steam, Epic, other stores and emulators, and lets you go back to any point or branch off.",
                 intro: [
-                    "Partidas ('Saved games') finds the saves of the games on your PC, whether they come from Steam, Epic, other stores or emulators, and keeps backing them up with a history. If one gets corrupted, or you want to replay a stretch, you go back to the point you choose.",
+                    "Partidas ('Saved games') finds the saves of the games on your PC or Steam Deck, whether they come from Steam, Epic, other stores or emulators, and keeps backing them up with a history. If one gets corrupted, or you want to replay a stretch, you go back to the point you choose.",
                     "Each game has a timeline drawn like a Git graph: points carry a name, tags and notes, and you can branch off from any of them to try another decision without losing your main run.",
                 ],
                 features: [
@@ -1110,19 +1113,20 @@ export const projects: Project[] = [
                     "Branches for another ending or another way to play, switching between them with one click",
                     "Names, notes and tags (Story finished, 100%, Before the boss… or your own); anything carrying one is never deleted",
                     "More than twenty emulators, from PCSX2 and Dolphin to RPCS3 and RetroArch, plus folders added by hand",
-                    "Backups are plain .zip files in the folder you choose; it works on its own or with PC Toolkit, and updates itself",
+                    "One history across devices: with the backup folder in your cloud, what you play on the Steam Deck carries on in the PC and back; if you played on both separately, you choose which one to keep going with",
+                    "Backups are plain .zip files in the folder you choose; on Windows it works on its own or with PC Toolkit, on Linux it is an AppImage, and it updates itself",
                 ],
                 how: [
-                    "The app is Tauri 2, with a Rust core and a Vue and TypeScript interface. The engine that backs up, restores and handles branches is written in PowerShell and ships inside the installer; a watcher with a C# type listens for folder changes while the app sits in the tray.",
-                    "PC game saves are located by Ludusavi, an open source project downloaded on first run with its hash verified; emulator saves are found by a detector of my own. GitHub Actions CI builds and publishes the installer of each version.",
+                    "The app is Tauri 2, with a Rust core and a Vue and TypeScript interface. The engine that backs up, restores and handles branches is written in PowerShell on Windows and in Rust on Linux, sharing the same files; a watcher listens for folder changes from the tray or, on Linux, from a systemd service.",
+                    "PC game saves are located by Ludusavi, an open source project downloaded on first run with its hash verified; emulator saves are found by a detector of my own. GitHub Actions CI builds and publishes the Windows installer and the Linux AppImage of each version.",
                 ],
             },
             eu: {
                 title: "Partidas",
                 tagline: "Zure jokoetako partida gordeen historia, Git-en bezalako adarrekin",
-                description: "Partidas, Iker Lorenterena: Steam, Epic, beste denda batzuetako eta emuladoreetako partiden historia gordetzen duen Windowserako aplikazioa, edozein puntutara itzultzeko edo adarrak sortzeko.",
+                description: "Partidas, Iker Lorenterena: Steam, Epic, beste denda batzuetako eta emuladoreetako partiden historia gordetzen duen Windows eta Linuxerako aplikazioa, edozein puntutara itzultzeko edo adarrak sortzeko.",
                 intro: [
-                    "Partidas aplikazioak PCko jokoen partida gordeak bilatzen ditu, Steam, Epic, beste denda batzuk edo emuladoreak izan, eta historiarekin kopiatzen ditu. Bat hondatzen bada, edo zati bat errepikatu nahi baduzu, aukeratzen duzun puntura itzultzen zara.",
+                    "Partidas aplikazioak PCko edo Steam Deckeko jokoen partida gordeak bilatzen ditu, Steam, Epic, beste denda batzuk edo emuladoreak izan, eta historiarekin kopiatzen ditu. Bat hondatzen bada, edo zati bat errepikatu nahi baduzu, aukeratzen duzun puntura itzultzen zara.",
                     "Joko bakoitzak Git-en bezala marraztutako denbora-lerro bat du: puntuek izena, etiketak eta oharrak dituzte, eta edozeinetatik adar bat sor daiteke beste erabaki bat probatzeko, partida nagusia galdu gabe.",
                 ],
                 features: [
@@ -1132,11 +1136,12 @@ export const projects: Project[] = [
                     "Adarrak beste amaiera baterako edo beste modu batera jokatzeko, eta batetik bestera klik bakarrean aldatzea",
                     "Izenak, oharrak eta etiketak (Istorioa amaituta, % 100, Buruzagiaren aurretik… edo zeureak); horietakoren bat duena ez da inoiz ezabatzen",
                     "Hogei emuladore baino gehiago, PCSX2 eta Dolphinetik RPCS3 eta RetroArchera, eta eskuz gehitutako karpetak",
-                    "Kopiak .zip arruntak dira, zuk aukeratutako karpetan; bakarrik edo PC Toolkitekin dabil eta bere kabuz eguneratzen da",
+                    "Historia bakarra gailuen artean: kopien karpeta zure hodeian badago, Steam Deckean jokatutakoak PCan jarraitzen du eta alderantziz; bietan bereiz jokatu baduzu, zeinekin jarraitu aukeratzen duzu",
+                    "Kopiak .zip arruntak dira, zuk aukeratutako karpetan; Windowsen bakarrik edo PC Toolkitekin dabil, Linuxen AppImage bat da, eta bere kabuz eguneratzen da",
                 ],
                 how: [
-                    "Aplikazioa Tauri 2 da, nukleoa Rusten eta interfazea Vue eta TypeScripten. Kopiatu, leheneratu eta adarrak kudeatzen dituen motorra PowerShellen idatzita dago eta instalatzailearen barruan doa; C#-eko mota bat duen zaintzaile batek karpetetako aldaketak entzuten ditu aplikazioa erretiluan dagoen bitartean.",
-                    "PCko jokoen partidak Ludusavik aurkitzen ditu, lehen aldian bere hash-a egiaztatuta deskargatzen den proiektu libre batek; emuladoreenak neuk egindako detektagailu batek bilatzen ditu. GitHub Actions CIak bertsio bakoitzaren instalatzailea konpilatu eta argitaratzen du.",
+                    "Aplikazioa Tauri 2 da, nukleoa Rusten eta interfazea Vue eta TypeScripten. Kopiatu, leheneratu eta adarrak kudeatzen dituen motorra PowerShellen idatzita dago Windowsen eta Rusten Linuxen, fitxategi berberekin; zaintzaile batek karpetetako aldaketak entzuten ditu erretilutik edo, Linuxen, systemd zerbitzu batetik.",
+                    "PCko jokoen partidak Ludusavik aurkitzen ditu, lehen aldian bere hash-a egiaztatuta deskargatzen den proiektu libre batek; emuladoreenak neuk egindako detektagailu batek bilatzen ditu. GitHub Actions CIak bertsio bakoitzaren Windowserako instalatzailea eta Linuxerako AppImagea konpilatu eta argitaratzen ditu.",
                 ],
             },
         },
@@ -1247,8 +1252,8 @@ export const projectUi: Record<
         home: "Inicio",
         projects: "Proyectos",
         indexTitle: "Proyectos de Iker Lorente Calvo — Apps Android, webs, apps de escritorio e infraestructura",
-        indexDescription: "Proyectos personales de Iker Lorente Calvo: apps Android en Google Play, webs self-hosted, apps de escritorio para Windows e infraestructura propia con Raspberry Pi y Docker.",
-        indexIntro: "Proyectos personales que diseño, desarrollo y mantengo de principio a fin: apps Android en Google Play, webs que alojo yo mismo, apps de escritorio para Windows y la infraestructura sobre la que corren.",
+        indexDescription: "Proyectos personales de Iker Lorente Calvo: apps Android en Google Play, webs self-hosted, apps de escritorio para Windows y Linux e infraestructura propia con Raspberry Pi y Docker.",
+        indexIntro: "Proyectos personales que diseño, desarrollo y mantengo de principio a fin: apps Android en Google Play, webs que alojo yo mismo, apps de escritorio para Windows y Linux y la infraestructura sobre la que corren.",
         features: "Qué hace",
         how: "Cómo está hecho",
         stack: "Tecnologías",
@@ -1259,15 +1264,15 @@ export const projectUi: Record<
         all: "Ver todos los proyectos",
         closedTest: "En prueba cerrada en Google Play",
         types: { android: "App Android", web: "Aplicación web", desktop: "App de escritorio", infra: "Infraestructura" },
-        linkLabels: { play: "Google Play", web: "Abrir web", github: "Código en GitHub", download: "Descargar para Windows", apk: "Descargar APK", toolkit: "Instalar con PC Toolkit" },
+        linkLabels: { play: "Google Play", web: "Abrir web", github: "Código en GitHub", download: "Descargar para Windows", linux: "Descargar para Linux", apk: "Descargar APK", toolkit: "Instalar con PC Toolkit" },
         apkNote: "El mismo APK que distribuye Google Play, con su firma, para instalar la app sin la tienda; recibe las mismas actualizaciones y puedes pasar a la versión de Google Play sin desinstalar. Android pedirá permitir apps de esta fuente.",
     },
     en: {
         home: "Home",
         projects: "Projects",
         indexTitle: "Projects by Iker Lorente Calvo — Android apps, websites, desktop apps and infrastructure",
-        indexDescription: "Personal projects by Iker Lorente Calvo: Android apps on Google Play, self-hosted websites, Windows desktop apps and home infrastructure built on Raspberry Pi and Docker.",
-        indexIntro: "Personal projects I design, build and maintain end to end: Android apps on Google Play, websites I host myself, Windows desktop apps and the infrastructure they run on.",
+        indexDescription: "Personal projects by Iker Lorente Calvo: Android apps on Google Play, self-hosted websites, Windows and Linux desktop apps and home infrastructure built on Raspberry Pi and Docker.",
+        indexIntro: "Personal projects I design, build and maintain end to end: Android apps on Google Play, websites I host myself, Windows and Linux desktop apps and the infrastructure they run on.",
         features: "What it does",
         how: "How it is built",
         stack: "Technologies",
@@ -1278,15 +1283,15 @@ export const projectUi: Record<
         all: "View all projects",
         closedTest: "In closed testing on Google Play",
         types: { android: "Android app", web: "Web app", desktop: "Desktop app", infra: "Infrastructure" },
-        linkLabels: { play: "Google Play", web: "Open website", github: "Code on GitHub", download: "Download for Windows", apk: "Download APK", toolkit: "Install with PC Toolkit" },
+        linkLabels: { play: "Google Play", web: "Open website", github: "Code on GitHub", download: "Download for Windows", linux: "Download for Linux", apk: "Download APK", toolkit: "Install with PC Toolkit" },
         apkNote: "The same APK Google Play distributes, with its signature, to install the app without the store; it gets the same updates and you can switch to the Google Play version without uninstalling. Android will ask you to allow apps from this source.",
     },
     eu: {
         home: "Hasiera",
         projects: "Proiektuak",
         indexTitle: "Iker Lorente Calvoren proiektuak — Android aplikazioak, webguneak, mahaigaineko aplikazioak eta azpiegitura",
-        indexDescription: "Iker Lorente Calvoren proiektu pertsonalak: Google Playko Android aplikazioak, self-hosted webguneak, Windowserako mahaigaineko aplikazioak eta Raspberry Pi eta Dockerrekin egindako azpiegitura.",
-        indexIntro: "Hasieratik bukaeraraino diseinatu, garatu eta mantentzen ditudan proiektu pertsonalak: Google Playko Android aplikazioak, neuk ostatatzen ditudan webguneak, Windowserako mahaigaineko aplikazioak eta horiek exekutatzen diren azpiegitura.",
+        indexDescription: "Iker Lorente Calvoren proiektu pertsonalak: Google Playko Android aplikazioak, self-hosted webguneak, Windows eta Linuxerako mahaigaineko aplikazioak eta Raspberry Pi eta Dockerrekin egindako azpiegitura.",
+        indexIntro: "Hasieratik bukaeraraino diseinatu, garatu eta mantentzen ditudan proiektu pertsonalak: Google Playko Android aplikazioak, neuk ostatatzen ditudan webguneak, Windows eta Linuxerako mahaigaineko aplikazioak eta horiek exekutatzen diren azpiegitura.",
         features: "Zer egiten du",
         how: "Nola dago egina",
         stack: "Teknologiak",
@@ -1297,7 +1302,7 @@ export const projectUi: Record<
         all: "Proiektu guztiak ikusi",
         closedTest: "Google Playn proba itxian",
         types: { android: "Android aplikazioa", web: "Web aplikazioa", desktop: "Mahaigaineko aplikazioa", infra: "Azpiegitura" },
-        linkLabels: { play: "Google Play", web: "Weba ireki", github: "Kodea GitHuben", download: "Windowserako deskargatu", apk: "APKa deskargatu", toolkit: "PC Toolkitekin instalatu" },
+        linkLabels: { play: "Google Play", web: "Weba ireki", github: "Kodea GitHuben", download: "Windowserako deskargatu", linux: "Linuxerako deskargatu", apk: "APKa deskargatu", toolkit: "PC Toolkitekin instalatu" },
         apkNote: "Google Playk banatzen duen APK bera, bere sinadurarekin, aplikazioa dendarik gabe instalatzeko; eguneraketa berberak jasotzen ditu, eta Google Playko bertsiora pasa zaitezke desinstalatu gabe. Androidek iturri honetako aplikazioak baimentzeko eskatuko dizu.",
     },
 };

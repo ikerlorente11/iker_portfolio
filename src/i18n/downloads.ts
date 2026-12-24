@@ -7,17 +7,21 @@ import type { Locale } from "./index";
 //   - Windows: las releases de pc-toolkit con la etiqueta de la app (<app>-v<versión>, instalador *setup.exe; PC
 //     Toolkit: v<versión>, PCToolkit-Setup.exe). El enlace fijo de la última es la release "descargas" (la CI de
 //     pc-toolkit copia ahí cada instalador con nombre fijo) o, para PC Toolkit, releases/latest.
+//   - Linux: el AppImage de esas mismas releases (El Archivador y Partidas) y, como enlace fijo, <App>.AppImage en
+//     "descargas".
 
-export type VersionSource = { kind: "apk"; app: string } | { kind: "windows"; tag: string };
+export type VersionSource = { kind: "apk"; app: string } | { kind: "windows" | "linux"; tag: string };
 
-const WINDOWS: Record<string, string> = { LaEstanteria: "estanteria", ElPuntero: "puntero", ElReproductor: "reproductor", ElArchivador: "archivador", Partidas: "partidas" };
+const DESKTOP: Record<string, string> = { LaEstanteria: "estanteria", ElPuntero: "puntero", ElReproductor: "reproductor", ElArchivador: "archivador", Partidas: "partidas" };
 
 /** De qué lista salen las demás versiones de una descarga, por su enlace (null: no tiene). */
 export function versionsOf(href: string): VersionSource | null {
     const apk = href.match(/\/iker_portfolio\/releases\/download\/apks\/([a-z0-9-]+)\.apk$/);
     if (apk) return { kind: "apk", app: apk[1] };
     const app = href.match(/\/pc-toolkit\/releases\/download\/descargas\/([A-Za-z]+)-Setup\.exe$/);
-    if (app && WINDOWS[app[1]]) return { kind: "windows", tag: `${WINDOWS[app[1]]}-v` };
+    if (app && DESKTOP[app[1]]) return { kind: "windows", tag: `${DESKTOP[app[1]]}-v` };
+    const linux = href.match(/\/pc-toolkit\/releases\/download\/descargas\/([A-Za-z]+)\.AppImage$/);
+    if (linux && DESKTOP[linux[1]]) return { kind: "linux", tag: `${DESKTOP[linux[1]]}-v` };
     if (/\/pc-toolkit\/releases\/latest\/download\/PCToolkit-Setup\.exe$/.test(href)) return { kind: "windows", tag: "v" };
     return null;
 }

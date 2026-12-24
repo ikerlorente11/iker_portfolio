@@ -110,6 +110,8 @@ export const en = {
         withToolkit: "With PC Toolkit",
         github: "View on GitHub",
         platform: "Windows",
+        platformLinux: "Windows and Linux",
+        linux: "Linux AppImage",
         pctoolkit: {
             title: "PC Toolkit",
             description: "Windows utilities with one installer and a tray manager: audio, taskbar, file search, translator and games",

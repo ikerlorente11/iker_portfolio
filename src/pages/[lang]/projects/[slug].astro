@@ -61,7 +61,7 @@ const appLd =
                       : project.type === "android"
                         ? "Android"
                         : project.type === "desktop"
-                          ? "Windows"
+                          ? project.links.some((l) => l.kind === "linux") ? "Windows, Linux" : "Windows"
                           : "Web",
               offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
               author,
@@ -69,8 +69,8 @@ const appLd =
               ...(project.screenshot || project.phone
                   ? { screenshot: `${BASE_URL}${project.screenshot ?? project.phone![0]}` }
                   : {}),
-              ...(project.links.some((l) => l.kind !== "download")
-                  ? { sameAs: project.links.filter((l) => l.kind !== "download").map((l) => l.href) }
+              ...(project.links.some((l) => l.kind !== "download" && l.kind !== "linux")
+                  ? { sameAs: project.links.filter((l) => l.kind !== "download" && l.kind !== "linux").map((l) => l.href) }
                   : {}),
           };
 const breadcrumbLd = {
@@ -118,8 +118,8 @@ const breadcrumbLd = {
 
             <div class="project-actions">
                 {project.links.map((link) =>
-                    // las descargas (APK, instalador de Windows) con sus otras versiones; el resto, enlaces
-                    link.kind === "apk" || link.kind === "download" ? (
+                    // las descargas (APK, instalador de Windows, AppImage de Linux) con sus otras versiones; el resto, enlaces
+                    link.kind === "apk" || link.kind === "download" || link.kind === "linux" ? (
                         <DownloadButton href={link.href} lang={lang} variant="action" primary={link === project.links[0]}>
                             {ui.linkLabels[link.kind]}
                             <span aria-hidden="true">↓</span>
